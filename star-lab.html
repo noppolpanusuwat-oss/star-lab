@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ห้องปฏิบัติการแสงดาว | สรุปเข้ม เล่ม 4 — ดาวฤกษ์ กาแล็กซี และเอกภพ</title>
+<meta name="theme-color" content="#060915">
+<meta property="og:title" content="ห้องปฏิบัติการแสงดาว — สรุปเข้ม เล่ม 4">
+<meta property="og:description" content="สื่อจำลองเชิงโต้ตอบ ดาวฤกษ์ กาแล็กซี และเอกภพ เตรียมสอบคัดเลือกค่าย 1 สอวน. ดาราศาสตร์">
+<meta property="og:type" content="website">
+<meta name="description" content="สื่อจำลองเชิงโต้ตอบประกอบเอกสารสรุปเข้มเล่มที่ 4 เตรียมสอบคัดเลือกค่าย 1 สอวน. ดาราศาสตร์ โรงเรียนพรตพิทยพยัต">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#060915;
+  --panel:#0d1330;
+  --panel-2:#121a3d;
+  --rule:#243157;
+  --rule-soft:#1a2244;
+  --text:#e6ebff;
+  --muted:#8e9bc8;
+  --dim:#63709c;
+  /* สเปกตรัม OBAFGKM ใช้เป็นพาเลตหลักของหน้า */
+  --O:#8fa8ff;
+  --B:#b6c8ff;
+  --A:#eef2ff;
+  --F:#fff3d6;
+  --G:#ffc85e;
+  --K:#ff9d4d;
+  --M:#ff7059;
+  --ok:#57d9a3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+body{
+  margin:0;
+  background:
+    radial-gradient(1100px 600px at 85% -8%, #16204a 0%, transparent 60%),
+    radial-gradient(900px 500px at 5% 12%, #131a3c 0%, transparent 55%),
+    var(--ink);
+  color:var(--text);
+  font-family:'IBM Plex Sans Thai',system-ui,sans-serif;
+  font-weight:300;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+/* กระดาษกราฟจาง ๆ อ้างอิงกระดาษพล็อตแผนภาพ H-R */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(120,150,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(120,150,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 78%);
+}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:'Kanit',sans-serif;font-weight:500;line-height:1.3;margin:0}
+.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- แถบนำทาง : โซ่ของเหตุผล ---------- */
+.chainbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(6,9,21,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule-soft);
+}
+.chainbar .inner{max-width:1120px;margin:0 auto;padding:9px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chainbar .inner::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;
+  padding:6px 12px;border:1px solid var(--rule);border-radius:999px;
+  color:var(--muted);text-decoration:none;font-size:13px;white-space:nowrap;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.chip:hover{color:var(--text);border-color:#3b4c85}
+.chip.active{color:var(--ink);background:var(--G);border-color:var(--G);font-weight:500}
+
+/* ---------- หัวเรื่อง ---------- */
+.hero{padding:70px 0 40px;position:relative}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--G);text-transform:uppercase}
+.hero h1{font-size:clamp(34px,6.2vw,60px);font-weight:600;letter-spacing:-.01em;margin:14px 0 0}
+.hero h1 em{font-style:normal;color:var(--G)}
+.hero p.lead{max-width:60ch;color:var(--muted);font-size:17px;margin:18px 0 0}
+.spectrum-rule{height:5px;border-radius:3px;margin:30px 0 0;
+  background:linear-gradient(90deg,var(--O),var(--B),var(--A),var(--F),var(--G),var(--K),var(--M));}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-size:13.5px;color:var(--dim)}
+.hero-meta b{color:var(--muted);font-weight:500}
+
+/* ---------- แผง ---------- */
+.panel{margin:64px 0;scroll-margin-top:64px}
+.panel-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
+.panel-mark{
+  flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--ink);
+  line-height:1.05;text-align:center;
+}
+.panel-head h2{font-size:clamp(22px,3.4vw,30px)}
+.panel-head .flow{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--dim);letter-spacing:.04em;margin-top:3px}
+.panel-note{color:var(--muted);max-width:74ch;margin:10px 0 22px;font-size:15.5px}
+
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--rule);border-radius:16px;padding:20px}
+.grid{display:grid;gap:18px}
+.g-2{grid-template-columns:minmax(0,300px) minmax(0,1fr)}
+.g-2r{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
+.g-half{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:820px){.g-2,.g-2r,.g-half{grid-template-columns:1fr}}
+
+/* ---------- ตัวควบคุม ---------- */
+.ctrl{margin-bottom:16px}
+.ctrl-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}
+.ctrl-top label{font-size:14px;color:var(--muted)}
+.ctrl-val{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--G);font-weight:500}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,#3a4a80,#243157);outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:19px;height:19px;border-radius:50%;
+  background:var(--A);border:3px solid var(--G);cursor:pointer;box-shadow:0 0 10px rgba(255,200,94,.4)
+}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--A);border:3px solid var(--G);cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid var(--G);outline-offset:5px}
+.btn{
+  font-family:'IBM Plex Sans Thai',sans-serif;font-size:14px;
+  background:transparent;color:var(--text);border:1px solid var(--rule);
+  padding:8px 15px;border-radius:9px;cursor:pointer;transition:.18s;
+}
+.btn:hover{border-color:var(--G);color:var(--G)}
+.btn.on{background:var(--G);border-color:var(--G);color:var(--ink);font-weight:500}
+.btn:focus-visible{outline:2px solid var(--G);outline-offset:3px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+select,input[type=number]{
+  font-family:'IBM Plex Mono',monospace;font-size:14px;background:#0a1030;color:var(--text);
+  border:1px solid var(--rule);border-radius:8px;padding:8px 10px;width:100%
+}
+input[type=number]:focus,select:focus{outline:2px solid var(--G);outline-offset:1px}
+
+/* ---------- ผลลัพธ์ ---------- */
+.readout{border-top:1px solid var(--rule-soft);padding-top:12px;margin-top:14px}
+.rline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14.5px;border-bottom:1px dashed var(--rule-soft)}
+.rline:last-child{border-bottom:none}
+.rline span:first-child{color:var(--muted)}
+.rline b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--A);text-align:right}
+.rline b.hi{color:var(--G);font-size:16px}
+.bignum{font-family:'IBM Plex Mono',monospace;font-size:clamp(26px,5vw,40px);color:var(--G);font-weight:500;line-height:1.1}
+.bigcap{font-size:13px;color:var(--dim);letter-spacing:.05em}
+canvas{display:block;width:100%;background:#070b1e;border-radius:12px;border:1px solid var(--rule-soft)}
+.stage{position:relative}
+.hint{font-size:13px;color:var(--dim);margin-top:10px}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:2px 8px;border-radius:5px;
+     background:#1b2450;color:var(--muted);border:1px solid var(--rule)}
+
+/* ---------- กล่องเน้น ---------- */
+.box{border-left:3px solid var(--G);background:rgba(255,200,94,.055);padding:14px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15px}
+.box.warn{border-left-color:var(--M);background:rgba(255,112,89,.06)}
+.box.formula{border-left-color:var(--O);background:rgba(143,168,255,.07)}
+.box h4{font-size:15px;margin-bottom:6px;color:var(--G)}
+.box.warn h4{color:var(--M)}
+.box.formula h4{color:var(--O)}
+.fx{font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--A);display:block;margin:6px 0;letter-spacing:.02em}
+
+/* ---------- ตาราง ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th{text-align:left;font-family:'Kanit',sans-serif;font-weight:500;font-size:13px;color:var(--muted);
+   border-bottom:1px solid var(--rule);padding:8px 10px;background:rgba(255,255,255,.02)}
+td{padding:7px 10px;border-bottom:1px solid var(--rule-soft)}
+tr:hover td{background:rgba(143,168,255,.05)}
+td.m{font-family:'IBM Plex Mono',monospace}
+
+/* ---------- แบบทดสอบ ---------- */
+.q{border:1px solid var(--rule);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--panel)}
+.q .qt{font-size:15.5px;margin-bottom:10px}
+.q .qn{font-family:'IBM Plex Mono',monospace;color:var(--G);font-size:12px;margin-right:8px}
+.opt{display:block;width:100%;text-align:left;background:#0a1030;border:1px solid var(--rule);color:var(--text);
+     padding:9px 13px;border-radius:9px;margin-bottom:7px;cursor:pointer;font-size:14.5px;font-family:inherit;transition:.15s}
+.opt:hover{border-color:#4a5c99}
+.opt:focus-visible{outline:2px solid var(--G);outline-offset:2px}
+.opt.right{border-color:var(--ok);background:rgba(87,217,163,.12);color:#b9f2da}
+.opt.wrong{border-color:var(--M);background:rgba(255,112,89,.12);color:#ffc3b8}
+.exp{display:none;margin-top:8px;padding:11px 13px;border-radius:9px;background:rgba(143,168,255,.08);
+     border-left:2px solid var(--O);font-size:14px;color:var(--muted)}
+.exp.show{display:block}
+.score{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--G)}
+
+/* ---------- อื่น ๆ ---------- */
+details{border:1px solid var(--rule);border-radius:12px;padding:0 16px;margin:12px 0;background:var(--panel)}
+summary{cursor:pointer;padding:14px 0;font-family:'Kanit',sans-serif;font-weight:500;font-size:16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--G);font-family:'IBM Plex Mono',monospace}
+details[open] summary::before{content:"− "}
+details[open]{padding-bottom:16px}
+footer{border-top:1px solid var(--rule-soft);margin-top:80px;padding:32px 0 60px;color:var(--dim);font-size:13.5px}
+footer b{color:var(--muted);font-weight:500}
+.tocard{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.tocard a{flex:1 1 210px;text-decoration:none;color:var(--text);border:1px solid var(--rule);border-radius:13px;
+  padding:14px 16px;background:var(--panel);transition:.2s}
+.tocard a:hover{border-color:var(--G);transform:translateY(-2px)}
+.tocard .k{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.12em}
+.tocard .t{font-family:'Kanit',sans-serif;font-weight:500;margin-top:3px}
+.swatch{width:100%;height:46px;border-radius:9px;border:1px solid var(--rule)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kbd{font-family:'IBM Plex Mono',monospace;font-size:12px;background:#0a1030;border:1px solid var(--rule);padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<nav class="chainbar" aria-label="โซ่ของเหตุผล">
+  <div class="inner" id="chainNav">
+    <a class="chip" href="#p1" style="--c:var(--O)"><span class="dot" style="color:var(--O)"></span>1 · คลื่นแม่เหล็กไฟฟ้า</a>
+    <a class="chip" href="#p2"><span class="dot" style="color:var(--B)"></span>2 · สี→อุณหภูมิ</a>
+    <a class="chip" href="#p3"><span class="dot" style="color:var(--A)"></span>3 · อุณหภูมิ+รัศมี→กำลังส่องสว่าง</a>
+    <a class="chip" href="#p4"><span class="dot" style="color:var(--F)"></span>4 · โชติมาตร</a>
+    <a class="chip" href="#p5"><span class="dot" style="color:var(--G)"></span>5 · พารัลแลกซ์</a>
+    <a class="chip" href="#p6"><span class="dot" style="color:var(--K)"></span>6 · มอดุลัสระยะทาง</a>
+    <a class="chip" href="#p7"><span class="dot" style="color:var(--M)"></span>7 · แผนภาพ H–R</a>
+    <a class="chip" href="#p8"><span class="dot" style="color:var(--K)"></span>8 · วิวัฒนาการ</a>
+    <a class="chip" href="#p9"><span class="dot" style="color:var(--G)"></span>9 · มาตรวัดจักรวาล</a>
+    <a class="chip" href="#p10"><span class="dot" style="color:var(--F)"></span>10 · เอกภพขยายตัว</a>
+    <a class="chip" href="#p11"><span class="dot" style="color:var(--A)"></span>11 · เลื่อนไปทางแดง</a>
+    <a class="chip" href="#p12"><span class="dot" style="color:var(--B)"></span>12 · ถอดรหัสดาว</a>
+    <a class="chip" href="#p13"><span class="dot" style="color:var(--O)"></span>13 · ตรวจความพร้อม</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">สรุปเข้ม เล่มที่ 4 · ภาคจำลอง</div>
+  <h1>ห้องปฏิบัติการ<em>แสงดาว</em></h1>
+  <p class="lead">มนุษย์ไม่เคยไปถึงดาวฤกษ์ดวงใดเลย เรามีเพียงแสงจาง ๆ ที่เดินทางมาหลายร้อยปี
+  หน้านี้แปลงทุกสูตรในเล่มที่ 4 ให้กลายเป็นแผงที่เลื่อนค่าได้จริง เพื่อให้เห็นว่าแสงหนึ่งเส้นถูกถอดรหัสเป็น
+  อุณหภูมิ ขนาด ระยะทาง และชะตากรรมของดาวได้อย่างไร</p>
+  <div class="spectrum-rule"></div>
+  <div class="hero-meta">
+    <span><b>ใช้ประกอบ</b> เอกสารสรุปเข้ม ดาวฤกษ์ กาแล็กซี และเอกภพ</span>
+    <span><b>เป้าหมาย</b> สอบคัดเลือกเข้าค่าย 1 สอวน. ดาราศาสตร์</span>
+    <span><b>ระดับ</b> มัธยมศึกษาตอนปลาย</span>
+  </div>
+
+  <div class="box">
+    <h4>โซ่ของเหตุผลที่ร้อยทั้งหน้านี้เข้าด้วยกัน</h4>
+    สีของแสง → บอก <b>อุณหภูมิ</b> (กฎของวีน) → อุณหภูมิกับ <b>รัศมี</b> บอก <b>กำลังส่องสว่าง</b> (กฎสเตฟาน–โบลต์ซมันน์)
+    → กำลังส่องสว่างกับ <b>ระยะทาง</b> บอก <b>ความสว่างที่เราเห็น</b> (โชติมาตร) → เมื่อนำอุณหภูมิกับกำลังส่องสว่างมาพล็อตกัน
+    จะได้ <b>แผนภาพเฮิร์ตสปรัง–รัสเซลล์</b> ซึ่งเปิดเผยวิวัฒนาการของดาวทั้งหมด
+    <div class="hint">แต่ละแผงด้านล่างคือข้อต่อหนึ่งข้อของโซ่เส้นนี้ เรียงตามลำดับเดียวกับในเอกสาร</div>
+  </div>
+
+  <div class="tocard">
+    <a href="#p12"><span class="k">แผงเด่น</span><div class="t">เครื่องถอดรหัสดาว</div><span class="hint">ใส่ค่าที่สังเกตได้ 3 ค่า แล้วเดินตามโซ่ทั้งเส้นเหมือนโจทย์ข้อ 40</span></a>
+    <a href="#p13"><span class="k">ก่อนเข้าห้องสอบ</span><div class="t">ตรวจความพร้อม 12 ข้อ</div><span class="hint">คำถามที่ตรงกับข้อผิดพลาดที่พบบ่อยที่สุด 10 ประการ</span></a>
+    <a href="#sheet"><span class="k">อ้างอิงเร็ว</span><div class="t">ใบสรุปสูตร &amp; ตัวเลขที่ต้องจำ</div><span class="hint">เปิดคู่กับทุกแผง ไม่ต้องเลื่อนกลับ</span></a>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section class="panel" id="p1">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--O)">01</div>
+    <div>
+      <h2>คลื่นแม่เหล็กไฟฟ้า กับหน้าต่างบรรยากาศ</h2>
+      <div class="flow">เครื่องมือชิ้นเดียวที่เรามี &nbsp;→&nbsp; c = f λ &nbsp;·&nbsp; E = h f</div>
+    </div>
+  </div>
+  <p class="panel-note">เลื่อนหาความยาวคลื่นที่อยากสังเกต แล้วดูสามอย่างพร้อมกัน คือความถี่ พลังงานต่อโฟตอน
+  และคำตอบสำคัญที่สุดของหมวดนี้ — บรรยากาศโลกยอมให้คลื่นนี้ลงมาถึงพื้นหรือไม่</p>
+
+  <div class="card grid g-2">
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="emL">ความยาวคลื่น λ</label><span class="ctrl-val" id="emLv">500 nm</span></div>
+        <input type="range" id="emL" min="-13" max="3" step="0.01" value="-6.301">
+      </div>
+      <div class="btnrow" style="margin-bottom:14px">
+        <button class="btn" data-em="-11">รังสีแกมมา</button>
+        <button class="btn" data-em="-9.3">รังสีเอกซ์</button>
+        <button class="btn" data-em="-7.5">อัลตราไวโอเลต</button>
+        <button class="btn" data-em="-6.301">แสงที่ตามองเห็น</button>
+        <button class="btn" data-em="-5">อินฟราเรด</button>
+        <button class="btn" data-em="-2">ไมโครเวฟ</button>
+        <button class="btn" data-em="0.5">คลื่นวิทยุ</button>
+      </div>
+      <div class="readout">
+        <div class="rline"><span>ย่าน</span><b class="hi" id="emBand">แสงที่ตามองเห็น</b></div>
+        <div class="rline"><span>ความยาวคลื่น</span><b id="emLam">5.0 × 10⁻⁷ m</b></div>
+        <div class="rline"><span>ความถี่ f = c/λ</span><b id="emF">6.0 × 10¹⁴ Hz</b></div>
+        <div class="rline"><span>พลังงานโฟตอน E = hf</span><b id="emE">4.0 × 10⁻¹⁹ J</b></div>
+        <div class="rline"><span>ลงมาถึงพื้นโลก</span><b id="emAtm">ผ่านได้</b></div>
+        <div class="rline"><span>ต้องใช้กล้องแบบ</span><b id="emTel">ตั้งบนพื้นโลกได้</b></div>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="emCanvas" height="330" aria-label="แผนภาพสเปกตรัมคลื่นแม่เหล็กไฟฟ้าและหน้าต่างบรรยากาศ"></canvas>
+      <div class="hint" id="emTell">สิ่งที่ย่านนี้บอกเราเกี่ยวกับเอกภพ: ผิวของดาวฤกษ์ทั่วไป และเป็นย่านที่ดวงอาทิตย์แผ่มากที่สุด</div>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <h4>กับดักที่เสียคะแนนบ่อยที่สุดของหมวดนี้</h4>
+    ลืมแปลงนาโนเมตรเป็นเมตรก่อนแทนใน c = fλ · ให้เขียนหน่วยกำกับทุกบรรทัด แล้วตรวจว่าคำตอบสมเหตุสมผลไหม
+    ถ้าได้ความถี่ของแสงออกมาเป็นหลักล้านเฮิรตซ์ ต้องรู้ทันทีว่าผิด (แสงต้องอยู่ราว 10¹⁴–10¹⁵ Hz)
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="panel" id="p2">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--B)">02</div>
+    <div>
+      <h2>สีบอกอุณหภูมิ — กฎของวีน</h2>
+      <div class="flow">λ<sub>max</sub> × T = 2.9 × 10⁶ &nbsp;(λ เป็น nm, T เป็น K)</div>
+    </div>
+  </div>
+  <p class="panel-note">เลื่อนอุณหภูมิผิวแล้วดูสองสิ่งเปลี่ยนพร้อมกัน: <b>ยอดกราฟเลื่อนไปทางคลื่นสั้น</b> (กฎของวีน)
+  และ <b>เส้นทั้งเส้นยกสูงขึ้นอย่างรวดเร็ว</b> เพราะพลังงานต่อพื้นที่แปรตาม T⁴ (กฎสเตฟาน–โบลต์ซมันน์)</p>
+
+  <div class="card grid g-2r">
+    <div class="stage">
+      <canvas id="bbCanvas" height="360" aria-label="กราฟการแผ่รังสีของวัตถุดำที่อุณหภูมิต่าง ๆ"></canvas>
+      <div class="legend">
+        <span><i style="background:#ff7059"></i>3,000 K</span>
+        <span><i style="background:#ffc85e"></i>5,800 K ดวงอาทิตย์</span>
+        <span><i style="background:#8fa8ff"></i>10,000 K</span>
+        <span><i style="background:var(--A)"></i>เส้นที่คุณกำลังเลื่อน</span>
+        <span><i style="background:rgba(255,255,255,.25)"></i>แถบแสงที่ตามองเห็น</span>
+      </div>
+    </div>
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="bbT">อุณหภูมิผิว T</label><span class="ctrl-val" id="bbTv">5,800 K</span></div>
+        <input type="range" id="bbT" min="2000" max="40000" step="100" value="5800">
+      </div>
+      <div class="swatch" id="bbSwatch"></div>
+      <div class="readout">
+        <div class="rline"><span>λ<sub>max</sub></span><b class="hi" id="bbLam">500 nm</b></div>
+        <div class="rline"><span>อยู่ในย่าน</span><b id="bbBand">แสงที่ตามองเห็น</b></div>
+        <div class="rline"><span>สีที่ตาเห็น</span><b id="bbColor">ขาวอมเหลือง</b></div>
+        <div class="rline"><span>ชนิดสเปกตรัม</span><b id="bbClass">G</b></div>
+        <div class="rline"><span>พลังงานต่อพื้นที่ เทียบดวงอาทิตย์</span><b id="bbFlux">1.0 เท่า</b></div>
+      </div>
+      <div class="hint">สังเกตว่าดาวที่เย็นมากและร้อนมากต่างก็แผ่รังสีสูงสุด <b>นอกย่านที่ตาเรามองเห็น</b>
+      มีเพียงดาวที่อุณหภูมิใกล้เคียงดวงอาทิตย์เท่านั้นที่แผ่มากที่สุดพอดีในย่านที่ตาเราไว</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="panel" id="p3">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--A)">03</div>
+    <div>
+      <h2>อุณหภูมิ + รัศมี → กำลังส่องสว่าง</h2>
+      <div class="flow">L ÷ L<sub>☉</sub> = (R ÷ R<sub>☉</sub>)² × (T ÷ T<sub>☉</sub>)⁴</div>
+    </div>
+  </div>
+  <p class="panel-note">แผงนี้ตอบคำถามว่า “เลขยกกำลังสี่มีความหมายมากกว่าที่คิด” อย่างไร
+  ลองล็อกรัศมีไว้แล้วขยับอุณหภูมิอย่างเดียว เทียบกับล็อกอุณหภูมิแล้วขยับรัศมี จะเห็นว่าฝั่งไหนเปลี่ยนความสว่างได้รุนแรงกว่ากันมาก</p>
+
+  <div class="card grid g-2">
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="sbR">รัศมี R (เท่าของดวงอาทิตย์)</label><span class="ctrl-val" id="sbRv">1.00</span></div>
+        <input type="range" id="sbR" min="-2" max="3" step="0.01" value="0">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="sbT">อุณหภูมิผิว T</label><span class="ctrl-val" id="sbTv">5,800 K</span></div>
+        <input type="range" id="sbT" min="2500" max="40000" step="100" value="5800">
+      </div>
+      <div class="btnrow" style="margin-bottom:6px">
+        <button class="btn" data-sb="1,5800">ดวงอาทิตย์</button>
+        <button class="btn" data-sb="400,2900">ดาวยักษ์แดง</button>
+        <button class="btn" data-sb="0.013,11600">ดาวแคระขาว</button>
+        <button class="btn" data-sb="0.15,3200">ดาวแคระแดง</button>
+        <button class="btn" data-sb="900,3500">บีเทลจุส</button>
+      </div>
+      <div class="readout">
+        <div class="rline"><span>ผลจากรัศมี (R/R<sub>☉</sub>)²</span><b id="sbP1">1.00</b></div>
+        <div class="rline"><span>ผลจากอุณหภูมิ (T/T<sub>☉</sub>)⁴</span><b id="sbP2">1.00</b></div>
+        <div class="rline"><span>กำลังส่องสว่าง L/L<sub>☉</sub></span><b class="hi" id="sbL">1.00</b></div>
+        <div class="rline"><span>โชติมาตรสัมบูรณ์ M</span><b id="sbM">4.8</b></div>
+        <div class="rline"><span>ดาวแบบนี้เรียกว่า</span><b id="sbKind">ดาวลำดับหลักแบบดวงอาทิตย์</b></div>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="sbCanvas" height="330" aria-label="ภาพเปรียบเทียบขนาดและสีของดาวกับดวงอาทิตย์"></canvas>
+      <div class="hint" id="sbTell">วงกลมเทียบขนาดจริงตามอัตราส่วนรัศมี ส่วนสีมาจากกฎของวีน และความสว่างของแสงเรืองมาจากค่า L</div>
+    </div>
+  </div>
+
+  <div class="box formula">
+    <h4>ทำไมดาวยักษ์แดงจึงต้อง “ยักษ์”</h4>
+    <span class="fx">(R ÷ R<sub>☉</sub>)² = (L ÷ L<sub>☉</sub>) ÷ (T ÷ T<sub>☉</sub>)⁴</span>
+    ดาวที่เย็นเพียงครึ่งหนึ่งของดวงอาทิตย์แต่สว่างกว่า 10,000 เท่า ต้องมี (R/R<sub>☉</sub>)² = 10,000 ÷ 0.0625 = 160,000
+    จึงได้ R = 400 เท่าของรัศมีดวงอาทิตย์ — คำว่า “แดง” มาจากอุณหภูมิ ส่วนคำว่า “ยักษ์” เป็นสิ่งที่สูตรบังคับให้ต้องเป็น
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="panel" id="p4">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--F)">04</div>
+    <div>
+      <h2>โชติมาตร — มาตราที่ขัดสามัญสำนึกสองชั้น</h2>
+      <div class="flow">อัตราส่วนความสว่าง = 100<sup>(Δm ÷ 5)</sup> &nbsp;·&nbsp; ต่างกัน 5 ขั้น = สว่างต่างกัน 100 เท่า</div>
+    </div>
+  </div>
+  <p class="panel-note">เลื่อนโชติมาตรของดาวสองดวงแล้วดูจานแสงจริงเปลี่ยนตาม พร้อมกับวิธี “แตกก้อนละ 5”
+  ที่ใช้คิดในใจได้โดยไม่ต้องแตะลอการิทึมเลย</p>
+
+  <div class="card grid g-2">
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="mgA">โชติมาตรดาว A</label><span class="ctrl-val" id="mgAv">1.0</span></div>
+        <input type="range" id="mgA" min="-27" max="15" step="0.1" value="1">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="mgB">โชติมาตรดาว B</label><span class="ctrl-val" id="mgBv">6.0</span></div>
+        <input type="range" id="mgB" min="-27" max="15" step="0.1" value="6">
+      </div>
+      <div class="btnrow" style="margin-bottom:6px">
+        <button class="btn" data-mg="-26.7,-1.5">ดวงอาทิตย์ ↔ ซิริอุส</button>
+        <button class="btn" data-mg="2,12">โจทย์ข้อ 13 (ข)</button>
+        <button class="btn" data-mg="-1,4">โจทย์ข้อ 13 (ค)</button>
+        <button class="btn" data-mg="1,6">ขีดที่ตาเปล่าเห็น</button>
+      </div>
+      <div class="readout">
+        <div class="rline"><span>ผลต่าง Δm</span><b id="mgD">5.0 ขั้น</b></div>
+        <div class="rline"><span>สว่างต่างกัน</span><b class="hi" id="mgR">100 เท่า</b></div>
+        <div class="rline"><span>คิดในใจแบบแตกก้อนละ 5</span><b id="mgBreak">5 = 100</b></div>
+        <div class="rline"><span>ดวงที่สว่างกว่า</span><b id="mgWin">ดาว A</b></div>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="mgCanvas" height="300" aria-label="เปรียบเทียบความสว่างที่ตาเห็นของดาวสองดวง"></canvas>
+      <div class="hint">จานทั้งสองแสดงอัตราส่วนความสว่างจริงเท่าที่จอภาพจะแสดงได้ ถ้าผลต่างมากเกินราว 12 ขั้น
+      ดวงที่จางกว่าจะมืดจนมองไม่เห็นบนจอ ซึ่งก็ตรงกับสภาพจริงบนท้องฟ้า</div>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <h4>สองข้อที่ต้องท่องให้ขึ้นใจ</h4>
+    <b>ตัวเลขยิ่งน้อยยิ่งสว่าง</b> — ยึดดวงอาทิตย์ที่ −26.7 ไว้เป็นหลัก สว่างที่สุดและติดลบมากที่สุด<br>
+    <b>มาตราเป็นเชิงคูณ ไม่ใช่เชิงเส้น</b> — ต่างกัน 1 ขั้นคือคูณ 2.512 ไม่ใช่ลบกัน 1 หน่วย และระวังค่าติดลบ
+    เช่น m = −1 กับ m = 4 ต่างกัน 4 − (−1) = 5 ขั้น ไม่ใช่ 3 ขั้น
+  </div>
+</section>
+<!-- ============ 5 ============ -->
+<section class="panel" id="p5">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--G)">05</div>
+    <div>
+      <h2>พารัลแลกซ์ — วิธีเดียวที่วัดระยะทางได้โดยตรง</h2>
+      <div class="flow">d (พาร์เซก) = 1 ÷ p (พิลิปดา)</div>
+    </div>
+  </div>
+  <p class="panel-note">ภาพจำลองนี้เดินตามโลกไปตลอดวงโคจร แล้วให้ดูว่าดาวใกล้ขยับไปมาเทียบกับฉากดาวไกลมากแค่ไหน
+  ลองเลื่อนดาวให้ไกลขึ้นเรื่อย ๆ จะเห็นด้วยตาเองว่าทำไมการวัดจากพื้นโลกจึงไปได้ไกลราว 100 พาร์เซกเท่านั้น</p>
+
+  <div class="card grid g-2r">
+    <div class="stage">
+      <canvas id="pxCanvas" height="300" aria-label="ภาพจำลองการวัดมุมพารัลแลกซ์ของดาวใกล้เทียบกับฉากดาวไกล"></canvas>
+      <canvas id="pxSky" height="120" style="margin-top:10px" aria-label="ภาพท้องฟ้าที่นักดาราศาสตร์เห็น ดาวใกล้ขยับไปมาเทียบกับฉากดาวไกล"></canvas>
+      <div class="hint">แถบล่างคือสิ่งที่กล้องเห็นจริง ดาวสีเหลืองคือดาวใกล้ จุดสีจางคือฉากดาวไกลที่ถือว่าอยู่นิ่ง</div>
+    </div>
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="pxD">ระยะทางถึงดาว d</label><span class="ctrl-val" id="pxDv">10 pc</span></div>
+        <input type="range" id="pxD" min="0" max="2.4" step="0.01" value="1">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="pxB">ฐานการวัด (รัศมีวงโคจร)</label><span class="ctrl-val" id="pxBv">1 AU · โลก</span></div>
+        <input type="range" id="pxB" min="1" max="3" step="1" value="1">
+      </div>
+      <div class="btnrow" style="margin-bottom:6px">
+        <button class="btn" id="pxPlay">หยุดการเคลื่อนที่</button>
+        <button class="btn" data-px="1.3">พร็อกซิมาเซนทอรี</button>
+        <button class="btn" data-px="10">ระยะอ้างอิง 10 pc</button>
+        <button class="btn" data-px="100">ขีดจำกัดจากพื้นโลก</button>
+      </div>
+      <div class="readout">
+        <div class="rline"><span>มุมพารัลแลกซ์ p</span><b class="hi" id="pxP">0.100″</b></div>
+        <div class="rline"><span>ระยะทาง</span><b id="pxLy">32.6 ปีแสง</b></div>
+        <div class="rline"><span>วัดจากพื้นโลกได้ไหม</span><b id="pxOk">วัดได้</b></div>
+        <div class="rline"><span>เทียบขนาดมุม</span><b id="pxCoin">เหรียญบาทที่ระยะ 40 กม.</b></div>
+      </div>
+      <div class="box" style="margin-top:16px;font-size:14px">
+        <h4>ทำไมพาร์เซกจึงทำให้สูตรง่ายขนาดนี้</h4>
+        เพราะหน่วยนี้ถูกนิยามขึ้นมาเพื่อให้สูตรเป็นจริงพอดี พาร์เซกคือระยะที่ทำให้มุมพารัลแลกซ์เท่ากับ 1 พิลิปดา
+        เมื่อ p = 1 จึงได้ d = 1 ตามนิยาม และเพราะมุมแปรผกผันกับระยะทาง จึงได้ d = 1 ÷ p ทันที
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="panel" id="p6">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--K)">06</div>
+    <div>
+      <h2>มอดุลัสระยะทาง — ย้ายดาวทุกดวงมาไว้ที่ 10 พาร์เซก</h2>
+      <div class="flow">M = m − 5 log d + 5 &nbsp;·&nbsp; m − M = 5 log d − 5</div>
+    </div>
+  </div>
+  <p class="panel-note">เครื่องคิดสามทาง: รู้สองค่าไหนก็ได้ แล้วให้มันหาค่าที่สาม พร้อมแสดงวิธีคิดทีละบรรทัด
+  แบบที่ต้องเขียนลงในกระดาษคำตอบจริง</p>
+
+  <div class="card grid g-2">
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="dmMode">ต้องการหา</label></div>
+        <select id="dmMode">
+          <option value="M">โชติมาตรสัมบูรณ์ M (รู้ m และ d)</option>
+          <option value="d">ระยะทาง d (รู้ m และ M)</option>
+          <option value="m">โชติมาตรปรากฏ m (รู้ M และ d)</option>
+        </select>
+      </div>
+      <div class="ctrl" id="dmRow_m">
+        <div class="ctrl-top"><label for="dmM1">โชติมาตรปรากฏ m</label></div>
+        <input type="number" id="dmM1" value="5" step="0.1">
+      </div>
+      <div class="ctrl" id="dmRow_M">
+        <div class="ctrl-top"><label for="dmM2">โชติมาตรสัมบูรณ์ M</label></div>
+        <input type="number" id="dmM2" value="0" step="0.1">
+      </div>
+      <div class="ctrl" id="dmRow_d">
+        <div class="ctrl-top"><label for="dmD">ระยะทาง d (พาร์เซก)</label></div>
+        <input type="number" id="dmD" value="100" step="1" min="0.1">
+      </div>
+      <div class="btnrow">
+        <button class="btn on" id="dmGo">คำนวณและแสดงวิธีทำ</button>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="background:#0a1030;min-height:230px">
+        <div class="bigcap">วิธีทำ</div>
+        <div id="dmWork" class="mono" style="font-size:14.5px;line-height:2;margin-top:8px;color:var(--A)"></div>
+        <div class="readout" id="dmExtra"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box formula">
+    <h4>เชื่อมกลับไปหากำลังส่องสว่างทันที</h4>
+    <span class="fx">L ÷ L<sub>☉</sub> = 100<sup>(4.8 − M) ÷ 5</sup></span>
+    เพราะดวงอาทิตย์มี M = 4.8 ดาวที่มี M = −0.2 จึงต่างจากดวงอาทิตย์ 5 ขั้นพอดี แปลว่าสว่างกว่า 100 เท่า
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section class="panel" id="p7">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--M)">07</div>
+    <div>
+      <h2>แผนภาพเฮิร์ตสปรัง–รัสเซลล์ ที่เลื่อนดาวได้</h2>
+      <div class="flow">แกนนอน = อุณหภูมิผิว (กลับด้าน) &nbsp;·&nbsp; แกนตั้ง = กำลังส่องสว่าง</div>
+    </div>
+  </div>
+  <p class="panel-note">ลากดาวสีทองไปวางตรงไหนก็ได้บนแผนภาพ แล้วดูว่ารัศมีที่สูตรบังคับให้เป็นนั้นคือเท่าไร
+  นี่คือวิธีพิสูจน์ด้วยมือตัวเองว่า “ขวาบน = เย็นแต่สว่าง จึงต้องใหญ่” และ “ซ้ายล่าง = ร้อนแต่จาง จึงต้องเล็ก”</p>
+
+  <div class="card grid g-2r">
+    <div class="stage">
+      <canvas id="hrCanvas" height="430" style="cursor:crosshair" aria-label="แผนภาพเฮิร์ตสปรัง-รัสเซลล์แบบโต้ตอบ ลากจุดเพื่อเปลี่ยนอุณหภูมิและกำลังส่องสว่างของดาว"></canvas>
+      <div class="legend">
+        <span><i style="background:rgba(143,168,255,.5)"></i>แถบลำดับหลัก</span>
+        <span><i style="background:rgba(255,112,89,.4)"></i>ดาวยักษ์แดง</span>
+        <span><i style="background:rgba(200,150,255,.35)"></i>ดาวยักษ์ใหญ่</span>
+        <span><i style="background:rgba(200,220,255,.35)"></i>ดาวแคระขาว</span>
+        <span><i style="background:var(--G)"></i>ดาวของคุณ</span>
+      </div>
+    </div>
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="hrT">อุณหภูมิผิว T</label><span class="ctrl-val" id="hrTv">5,800 K</span></div>
+        <input type="range" id="hrT" min="3.398" max="4.602" step="0.002" value="3.763">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="hrL">กำลังส่องสว่าง L/L<sub>☉</sub></label><span class="ctrl-val" id="hrLv">1.0</span></div>
+        <input type="range" id="hrL" min="-4" max="6" step="0.02" value="0">
+      </div>
+      <div class="btnrow" style="margin-bottom:6px">
+        <button class="btn" data-hr="5800,1">ดวงอาทิตย์</button>
+        <button class="btn" data-hr="3500,90000">บีเทลจุส</button>
+        <button class="btn" data-hr="9940,25">ซิริอุส A</button>
+        <button class="btn" data-hr="25200,0.056">ซิริอุส B</button>
+        <button class="btn" data-hr="3042,0.0017">พร็อกซิมา</button>
+        <button class="btn" data-hr="4290,170">อาร์คตูรัส</button>
+      </div>
+      <div class="readout">
+        <div class="rline"><span>รัศมีที่สูตรบังคับ R/R<sub>☉</sub></span><b class="hi" id="hrR">1.00</b></div>
+        <div class="rline"><span>ชนิดสเปกตรัม</span><b id="hrCls">G</b></div>
+        <div class="rline"><span>โชติมาตรสัมบูรณ์</span><b id="hrM">4.8</b></div>
+        <div class="rline"><span>บริเวณบนแผนภาพ</span><b id="hrZone">แถบลำดับหลัก</b></div>
+        <div class="rline"><span>กำลังทำอะไรที่แก่นกลาง</span><b id="hrCore">หลอมไฮโดรเจน</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <h4>ข้อผิดพลาดอันดับหนึ่งของหัวข้อนี้</h4>
+    อ่านแกนอุณหภูมิกลับด้าน เพราะกราฟทุกอันที่เคยเจอมาในชีวิตมีค่ามากอยู่ทางขวา
+    วิธีแก้ที่ได้ผลคือเขียน <span class="kbd">O B A F G K M</span> กำกับใต้แกนทุกครั้งที่วาดแผนภาพ
+    เห็น O อยู่ซ้ายเมื่อไรจะจำได้เองว่าร้อนอยู่ซ้าย
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="panel" id="p8">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--K)">08</div>
+    <div>
+      <h2>มวลตอนเกิด กำหนดทุกอย่างที่เหลือ</h2>
+      <div class="flow">เกณฑ์ 8 เท่า แบ่งเส้นทางเป็นสองสาย · ขีดจำกัดจันทรเศขร 1.4 เท่า · ฟิวชันหยุดที่เหล็ก</div>
+    </div>
+  </div>
+  <p class="panel-note">เลื่อนมวลตอนเกิดของดาวดวงหนึ่ง แล้วดูเส้นทางชีวิตทั้งเส้นสว่างขึ้นตาม
+  พร้อมอายุขัยโดยประมาณ ซึ่งเป็นตัวเลขที่อธิบายว่าทำไมดาวมวลมากที่มีเชื้อเพลิงเยอะกว่าจึงตายก่อน</p>
+
+  <div class="card">
+    <div class="grid g-2">
+      <div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="evM">มวลตอนเกิด (เท่าของดวงอาทิตย์)</label><span class="ctrl-val" id="evMv">1.0</span></div>
+          <input type="range" id="evM" min="-1" max="1.6" step="0.01" value="0">
+        </div>
+        <div class="btnrow" style="margin-bottom:6px">
+          <button class="btn" data-ev="0.2">ดาวแคระแดง</button>
+          <button class="btn" data-ev="1">ดวงอาทิตย์</button>
+          <button class="btn" data-ev="5">มวลปานกลาง</button>
+          <button class="btn" data-ev="12">มวลมาก</button>
+          <button class="btn" data-ev="30">มวลมากที่สุด</button>
+        </div>
+        <div class="readout">
+          <div class="rline"><span>สายวิวัฒนาการ</span><b class="hi" id="evPath">สายมวลน้อย</b></div>
+          <div class="rline"><span>อายุขัยบนแถบลำดับหลัก</span><b id="evAge">10,000 ล้านปี</b></div>
+          <div class="rline"><span>กำลังส่องสว่างตอนอยู่ลำดับหลัก</span><b id="evL">1 เท่า</b></div>
+          <div class="rline"><span>ซากสุดท้าย</span><b id="evEnd">ดาวแคระขาว</b></div>
+          <div class="rline"><span>ธาตุหนักที่สร้างได้</span><b id="evEl">ถึงคาร์บอนและออกซิเจน</b></div>
+        </div>
+      </div>
+      <div class="stage">
+        <canvas id="evCanvas" height="330" aria-label="แผนภาพเส้นทางวิวัฒนาการของดาวฤกษ์ตามมวลตอนเกิด"></canvas>
+        <div class="hint" id="evTell"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h4>ทำไมดาวมวลมากจึงอายุสั้นทั้งที่มีเชื้อเพลิงมากกว่า</h4>
+    เพราะแรงโน้มถ่วงที่มากกว่าบีบให้แก่นร้อนกว่ามาก และอัตราการเกิดฟิวชันไวต่ออุณหภูมิอย่างรุนแรง
+    ดาวมวล 20 เท่ามีเชื้อเพลิงมากกว่า 20 เท่า แต่เผาเร็วกว่าราว 20,000 เท่า อายุจึงสั้นกว่าราวหนึ่งพันเท่า
+    คือเหลือเพียงราว 10 ล้านปี เทียบกับดวงอาทิตย์ที่ 10,000 ล้านปี
+  </div>
+</section>
+<!-- ============ 9 ============ -->
+<section class="panel" id="p9">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--G)">09</div>
+    <div>
+      <h2>มาตรวัดจักรวาล — จากวงโคจรโลกถึงโครงสร้างใยเอกภพ</h2>
+      <div class="flow">กลุ่มกาแล็กซี → กระจุก → กระจุกใหญ่ยิ่งยวด → โครงสร้างใย</div>
+    </div>
+  </div>
+  <p class="panel-note">ปัญหาใหญ่ที่สุดของหมวดกาแล็กซีคือตัวเลขทั้งหมดใหญ่จนไม่รู้สึกถึงความต่าง
+  เลื่อนมาตรนี้ทีละขั้นเพื่อดูว่าแต่ละระดับใหญ่กว่าระดับก่อนหน้ากี่เท่า และเราอยู่ตรงไหนของทั้งหมด</p>
+
+  <div class="card">
+    <div class="ctrl">
+      <div class="ctrl-top"><label for="csS">ขนาดที่กำลังดู</label><span class="ctrl-val" id="csSv">100,000 ปีแสง</span></div>
+      <input type="range" id="csS" min="-5" max="11" step="0.01" value="5">
+    </div>
+    <div class="grid g-2" style="margin-top:6px">
+      <div>
+        <div class="bignum" id="csName">ทางช้างเผือก</div>
+        <div class="bigcap" id="csKind">กาแล็กซีกังหันมีคาน</div>
+        <p id="csDesc" style="color:var(--muted);font-size:15px;margin-top:12px"></p>
+        <div class="readout">
+          <div class="rline"><span>ขนาดโดยประมาณ</span><b id="csSize">100,000 ปีแสง</b></div>
+          <div class="rline"><span>แสงใช้เวลาข้ามผ่าน</span><b id="csTime">100,000 ปี</b></div>
+          <div class="rline"><span>ใหญ่กว่าระบบสุริยะ</span><b id="csRatio">— เท่า</b></div>
+        </div>
+      </div>
+      <div class="stage">
+        <canvas id="csCanvas" height="300" aria-label="ภาพเปรียบเทียบมาตราส่วนของโครงสร้างในเอกภพ"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="box warn">
+    <h4>เหตุผลที่เราเห็นทางช้างเผือกเป็นแถบฝ้า ไม่ใช่รูปกังหัน</h4>
+    เพราะเราอยู่ <b>ภายในจานของกาแล็กซีเอง</b> ไม่ได้อยู่ข้างนอก เมื่อมองไปตามระนาบของจานจะเห็นดาวซ้อนทับกันจำนวนมหาศาลจนกลายเป็นแถบฝ้า
+    ส่วนภาพกังหันสวยงามในหนังสือทั้งหมดคือภาพของกาแล็กซีอื่น
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="panel" id="p10">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--F)">10</div>
+    <div>
+      <h2>เอกภพขยายตัว และกฎของฮับเบิล</h2>
+      <div class="flow">v = H₀ d &nbsp;·&nbsp; H₀ ≈ 70 กม./วินาที ต่อเมกะพาร์เซก</div>
+    </div>
+  </div>
+  <p class="panel-note">นี่คือกิจกรรมขนมปังลูกเกดในเอกสาร ทำให้เห็นด้วยตา
+  <b>ลองคลิกเลือกกาแล็กซีไหนก็ได้ให้เป็นบ้านของเรา</b> แล้วดูกราฟทางขวา จะพบว่าเส้นตรงหน้าตาเหมือนเดิมทุกครั้ง
+  ไม่ว่าจะยืนอยู่ที่ไหน นั่นคือข้อพิสูจน์ว่าเอกภพไม่มีศูนย์กลาง</p>
+
+  <div class="card grid g-half">
+    <div class="stage">
+      <canvas id="hbCanvas" height="330" style="cursor:pointer" aria-label="ภาพจำลองการขยายตัวของอวกาศ คลิกเลือกกาแล็กซีที่เป็นผู้สังเกต"></canvas>
+      <div class="hint">คลิกที่จุดใดก็ได้เพื่อย้ายตัวเองไปเป็นผู้สังเกตในกาแล็กซีนั้น ลูกศรคือความเร็วถอยห่างที่ผู้สังเกตวัดได้</div>
+    </div>
+    <div class="stage">
+      <canvas id="hbGraph" height="220" aria-label="กราฟความเร็วถอยห่างเทียบระยะทาง"></canvas>
+      <div class="ctrl" style="margin-top:14px">
+        <div class="ctrl-top"><label for="hbA">ขนาดของอวกาศ (แฟกเตอร์สเกล)</label><span class="ctrl-val" id="hbAv">1.00</span></div>
+        <input type="range" id="hbA" min="0.6" max="2" step="0.005" value="1">
+      </div>
+      <div class="btnrow">
+        <button class="btn on" id="hbPlay">หยุดการขยายตัว</button>
+        <button class="btn" id="hbReset">ย้อนกลับไปจุดเริ่มต้น</button>
+      </div>
+      <div class="readout">
+        <div class="rline"><span>ผู้สังเกตอยู่ที่</span><b id="hbObs">กาแล็กซี A</b></div>
+        <div class="rline"><span>รูปแบบที่วัดได้</span><b class="hi">v แปรผันตรงกับ d</b></div>
+        <div class="rline"><span>อายุเอกภพจาก 1 ÷ H₀</span><b>≈ 14,000 ล้านปี</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3 style="font-size:18px;margin-bottom:12px">เครื่องคิดกฎฮับเบิล</h3>
+    <div class="grid g-half">
+      <div>
+        <div class="ctrl">
+          <div class="ctrl-top"><label for="hbD">ระยะทาง d (เมกะพาร์เซก)</label><span class="ctrl-val" id="hbDv">100 Mpc</span></div>
+          <input type="range" id="hbD" min="1" max="1000" step="1" value="100">
+        </div>
+        <div class="readout">
+          <div class="rline"><span>ความเร็วถอยห่าง v = H₀d</span><b class="hi" id="hbV">7,000 กม./วินาที</b></div>
+          <div class="rline"><span>คิดเป็นระยะทาง</span><b id="hbLy">326 ล้านปีแสง</b></div>
+          <div class="rline"><span>การเลื่อนไปทางแดง z = v/c</span><b id="hbZ">0.023</b></div>
+        </div>
+      </div>
+      <div class="box formula" style="margin:0">
+        <h4>ความเข้าใจผิดที่ต้องแก้ให้ได้</h4>
+        กาแล็กซีไม่ได้ <b>วิ่งผ่านอวกาศ</b> ออกจากกัน แต่เป็น <b>อวกาศเองที่ขยายตัว</b> แล้วพากาแล็กซีห่างออกไป
+        เหมือนลูกเกดในขนมปังที่กำลังฟู<br><br>
+        คำตอบที่ว่า “โลกอยู่ที่ศูนย์กลางเพราะทุกอย่างวิ่งหนีเรา” จะไม่ได้คะแนน
+        เพราะผู้สังเกตในทุกกาแล็กซีจะเห็นภาพเหมือนกันหมด — ลองกดเปลี่ยนผู้สังเกตด้านบนดู
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section class="panel" id="p11">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--A)">11</div>
+    <div>
+      <h2>การเลื่อนไปทางแดง</h2>
+      <div class="flow">z = Δλ ÷ λ = v ÷ c &nbsp;(ใช้ได้เมื่อ v น้อยกว่า c มาก)</div>
+    </div>
+  </div>
+  <p class="panel-note">แถบบนคือสเปกตรัมของแก๊สเดียวกันในห้องทดลอง แถบล่างคือสเปกตรัมที่กล้องรับมาจากกาแล็กซีไกล
+  เลื่อนค่า z แล้วดูว่าเส้นดูดกลืนชุดเดิมถูกยืดไปทางแดงอย่างไร</p>
+
+  <div class="card grid g-2r">
+    <div class="stage">
+      <canvas id="rsCanvas" height="230" aria-label="เปรียบเทียบตำแหน่งเส้นสเปกตรัมในห้องทดลองกับสเปกตรัมที่เลื่อนไปทางแดง"></canvas>
+    </div>
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="rsZ">การเลื่อนไปทางแดง z</label><span class="ctrl-val" id="rsZv">0.100</span></div>
+        <input type="range" id="rsZ" min="0" max="0.6" step="0.001" value="0.1">
+      </div>
+      <div class="readout">
+        <div class="rline"><span>ความเร็วถอยห่าง v = zc</span><b class="hi" id="rsV">30,000 กม./วินาที</b></div>
+        <div class="rline"><span>ระยะทาง d = v ÷ H₀</span><b id="rsD">429 Mpc</b></div>
+        <div class="rline"><span>คิดเป็นปีแสง</span><b id="rsLy">1,400 ล้านปีแสง</b></div>
+        <div class="rline"><span>เส้น H-alpha 656 nm ถูกยืดเป็น</span><b id="rsHa">722 nm</b></div>
+      </div>
+      <div class="box" style="font-size:14px">
+        <h4>เชื่อมกับกล้องเจมส์ เวบบ์</h4>
+        กาแล็กซีที่ไกลมากมี z สูงจนแสงที่เคยอยู่ในย่านตามองเห็น ถูกยืดไปอยู่ในย่านอินฟราเรดแล้ว
+        การมองย้อนไปยังเอกภพยุคแรกจึงต้องใช้กล้องอินฟราเรด — ลองเลื่อน z ให้สูงสุดแล้วดูว่าเส้นสีน้ำเงินเดินทางไปทางไหน
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section class="panel" id="p12">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--B)">12</div>
+    <div>
+      <h2>เครื่องถอดรหัสดาว — เดินทั้งโซ่ในข้อเดียว</h2>
+      <div class="flow">มุมที่มันขยับ + ความสว่างที่เห็น + สีของแสง &nbsp;→&nbsp; ทุกอย่างที่เหลือ</div>
+    </div>
+  </div>
+  <p class="panel-note">นี่คือโครงของโจทย์ข้อ 40 ในเอกสาร ใส่ค่าที่สังเกตได้จริงเพียงสามค่า
+  แล้วกดเดินทีละขั้นตามโซ่ของเหตุผล ทุกบรรทัดคือสิ่งที่ต้องเขียนลงในกระดาษคำตอบ</p>
+
+  <div class="card grid g-2">
+    <div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="dcP">มุมพารัลแลกซ์ p (พิลิปดา)</label></div>
+        <input type="number" id="dcP" value="0.01" step="0.001" min="0.001">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="dcM">โชติมาตรปรากฏ m</label></div>
+        <input type="number" id="dcM" value="6.3" step="0.1">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-top"><label for="dcW">λ<sub>max</sub> (นาโนเมตร)</label></div>
+        <input type="number" id="dcW" value="290" step="1" min="30">
+      </div>
+      <div class="btnrow">
+        <button class="btn on" id="dcRun">เดินโซ่ทีละขั้น</button>
+        <button class="btn" id="dcRand">สุ่มดาวดวงใหม่</button>
+      </div>
+      <div class="hint">เกณฑ์ให้คะแนนที่แนะนำในเอกสาร: ข้อย่อยละ 1.5 คะแนน รวม 9 คะแนน และอีก 1 คะแนนสำหรับการเขียนหน่วยครบทุกข้อย่อย</div>
+    </div>
+    <div>
+      <div id="dcSteps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section class="panel" id="p13">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--O)">13</div>
+    <div>
+      <h2>ตรวจความพร้อม 12 ข้อ</h2>
+      <div class="flow">ทุกข้อสร้างจากข้อผิดพลาดที่พบบ่อย 10 ประการในคู่มือผู้ติว</div>
+    </div>
+  </div>
+  <p class="panel-note">ตอบให้ครบแล้วดูคะแนนท้ายชุด เฉลยจะขึ้นทันทีที่เลือก พร้อมเหตุผลว่าตัวลวงแต่ละตัวหลอกเราด้วยอะไร</p>
+  <div id="quizBox"></div>
+  <div class="card" style="text-align:center">
+    <div class="bigcap">คะแนน</div>
+    <div class="bignum"><span id="qScore">0</span> / 12</div>
+    <div id="qVerdict" style="color:var(--muted);margin-top:8px">เริ่มตอบข้อแรกได้เลย</div>
+    <div class="btnrow" style="justify-content:center;margin-top:14px"><button class="btn" id="qReset">เริ่มใหม่</button></div>
+  </div>
+</section>
+
+<!-- ============ ใบสรุปสูตร ============ -->
+<section class="panel" id="sheet">
+  <div class="panel-head">
+    <div class="panel-mark" style="background:var(--A)">SF</div>
+    <div>
+      <h2>ใบสรุปสูตรและตัวเลขที่ต้องจำ</h2>
+      <div class="flow">เปิดคู่กับทุกแผงด้านบน · พิมพ์หน้านี้แจกนักเรียนได้</div>
+    </div>
+  </div>
+
+  <details open>
+    <summary>สูตรทั้งหมดที่ใช้ในเล่มที่ 4</summary>
+    <table>
+      <tr><th style="width:33%">เรื่อง</th><th>สูตร</th><th style="width:30%">ข้อควรระวัง</th></tr>
+      <tr><td>คลื่นแม่เหล็กไฟฟ้า</td><td class="m">c = f λ · E = h f</td><td>แปลง nm เป็น m ก่อนเสมอ</td></tr>
+      <tr><td>กฎของวีน</td><td class="m">λ<sub>max</sub>(nm) = 2.9 × 10⁶ ÷ T(K)</td><td>ยิ่งร้อนยิ่งคลื่นสั้น</td></tr>
+      <tr><td>สเตฟาน–โบลต์ซมันน์</td><td class="m">E = σT⁴ · L = 4πR²σT⁴</td><td>R กำลังสอง T กำลังสี่ ไม่สลับ</td></tr>
+      <tr><td>เทียบกับดวงอาทิตย์</td><td class="m">L/L<sub>☉</sub> = (R/R<sub>☉</sub>)² × (T/T<sub>☉</sub>)⁴</td><td>รูปที่ใช้ทำโจทย์สะดวกที่สุด</td></tr>
+      <tr><td>อัตราส่วนความสว่าง</td><td class="m">= 100<sup>(Δm ÷ 5)</sup></td><td>แตกก้อนละ 5 ก่อนเสมอ</td></tr>
+      <tr><td>มอดุลัสระยะทาง</td><td class="m">M = m − 5 log d + 5</td><td>d เป็นพาร์เซกเท่านั้น</td></tr>
+      <tr><td>โชติมาตร ↔ กำลังส่องสว่าง</td><td class="m">L/L<sub>☉</sub> = 100<sup>(4.8 − M) ÷ 5</sup></td><td>ดวงอาทิตย์มี M = 4.8</td></tr>
+      <tr><td>พารัลแลกซ์</td><td class="m">d (พาร์เซก) = 1 ÷ p (พิลิปดา)</td><td>วัดจากพื้นโลกได้ราว 100 pc</td></tr>
+      <tr><td>กฎของฮับเบิล</td><td class="m">v = H₀ d · z = v ÷ c</td><td>d เป็นเมกะพาร์เซก</td></tr>
+      <tr><td>อายุเอกภพ</td><td class="m">≈ 1 ÷ H₀ ≈ 13,800 ล้านปี</td><td>ต้องตัดหน่วยระยะทางออกก่อน</td></tr>
+    </table>
+  </details>
+
+  <details>
+    <summary>ตัวเลขที่ต้องจำให้ได้ก่อนเข้าห้องสอบ</summary>
+    <table>
+      <tr><th>หมวด</th><th>ตัวเลข</th></tr>
+      <tr><td>ค่าคงตัว</td><td class="m">c = 3 × 10⁸ m/s · h = 6.63 × 10⁻³⁴ J·s · วีน 2.9 × 10⁶ nm·K · H₀ = 70 กม./s ต่อ Mpc</td></tr>
+      <tr><td>ดวงอาทิตย์</td><td class="m">5,800 K · ชนิด G สีเหลือง · λ<sub>max</sub> 500 nm · m = −26.7 · M = 4.8</td></tr>
+      <tr><td>โชติมาตร</td><td class="m">5 ขั้น = 100 เท่า · 1 ขั้น = 2.5 เท่า · ตาเปล่าเห็นถึงราว 6</td></tr>
+      <tr><td>ระยะทาง</td><td class="m">1 พาร์เซก = 3.26 ปีแสง = 206,265 AU · ดาวที่ใกล้ที่สุด 4.2 ปีแสง</td></tr>
+      <tr><td>วิวัฒนาการ</td><td class="m">เกณฑ์มวล 8 เท่า · จันทรเศขร 1.4 เท่า · ดาวนิวตรอน 8–25 เท่า · หลุมดำเกิน 25 เท่า</td></tr>
+      <tr><td>ทางช้างเผือก</td><td class="m">กังหันมีคาน · 100,000 ปีแสง · ดวงอาทิตย์ห่างใจกลาง 26,000 ปีแสง · คาบโคจร 230 ล้านปี</td></tr>
+      <tr><td>เอกภพ</td><td class="m">13,800 ล้านปี · รังสีพื้นหลัง 2.7 K · ฮีเลียม 25% โดยมวล · สสารปกติ 5% สสารมืด 27% พลังงานมืด 68%</td></tr>
+    </table>
+  </details>
+
+  <details>
+    <summary>ตารางชนิดสเปกตรัม O B A F G K M</summary>
+    <table>
+      <tr><th>ชนิด</th><th>อุณหภูมิผิว</th><th>สี</th><th>λ<sub>max</sub> โดยประมาณ</th><th>ตัวอย่างดาว</th></tr>
+      <tr><td class="m" style="color:var(--O)">O</td><td class="m">มากกว่า 30,000 K</td><td>น้ำเงิน</td><td class="m">น้อยกว่า 97 nm</td><td>ดาวมินตะกะ</td></tr>
+      <tr><td class="m" style="color:var(--B)">B</td><td class="m">10,000–30,000 K</td><td>น้ำเงินขาว</td><td class="m">97–290 nm</td><td>ดาวไรเจล ดาวสไปกา</td></tr>
+      <tr><td class="m" style="color:var(--A)">A</td><td class="m">7,500–10,000 K</td><td>ขาว</td><td class="m">290–387 nm</td><td>ดาวซิริอุส ดาวเวกา</td></tr>
+      <tr><td class="m" style="color:var(--F)">F</td><td class="m">6,000–7,500 K</td><td>ขาวอมเหลือง</td><td class="m">387–483 nm</td><td>ดาวโปรไซออน ดาวเหนือ</td></tr>
+      <tr><td class="m" style="color:var(--G)">G</td><td class="m">5,200–6,000 K</td><td>เหลือง</td><td class="m">483–558 nm</td><td>ดวงอาทิตย์ ดาวคาเพลลา</td></tr>
+      <tr><td class="m" style="color:var(--K)">K</td><td class="m">3,700–5,200 K</td><td>ส้ม</td><td class="m">558–784 nm</td><td>ดาวอาร์คตูรัส ดาวอัลเดบารัน</td></tr>
+      <tr><td class="m" style="color:var(--M)">M</td><td class="m">น้อยกว่า 3,700 K</td><td>แดง</td><td class="m">มากกว่า 784 nm</td><td>ดาวบีเทลจุส ดาวพร็อกซิมา</td></tr>
+    </table>
+    <div class="hint">ชนิดสเปกตรัมบอก <b>อุณหภูมิ</b> เท่านั้น ไม่ได้บอกขนาดหรือความสว่าง ดาวชนิด M จึงมีทั้งดาวแคระแดงที่จางที่สุด และดาวยักษ์ใหญ่แดงที่สว่างที่สุดในกาแล็กซี</div>
+  </details>
+
+  <details>
+    <summary>รายการตรวจก่อนส่งคำตอบทุกข้อ</summary>
+    <table>
+      <tr><td class="m" style="color:var(--G)">1</td><td>โจทย์ถามโชติมาตรปรากฏ m หรือโชติมาตรสัมบูรณ์ M</td></tr>
+      <tr><td class="m" style="color:var(--G)">2</td><td>ระยะทางอยู่ในหน่วยพาร์เซกหรือปีแสง ถ้าเป็นปีแสงต้องหารด้วย 3.26 ก่อนแทนในสูตร</td></tr>
+      <tr><td class="m" style="color:var(--G)">3</td><td>อ่านแกนอุณหภูมิของแผนภาพ H–R ถูกด้านหรือไม่ ค่ามากอยู่ทางซ้าย</td></tr>
+      <tr><td class="m" style="color:var(--G)">4</td><td>ในสูตรกำลังส่องสว่าง R ยกกำลังสอง ส่วน T ยกกำลังสี่ ไม่สลับกัน</td></tr>
+      <tr><td class="m" style="color:var(--G)">5</td><td>ตอบพร้อมหน่วย และถ้าเป็นข้อเชิงอธิบายให้ระบุกลไกทางกายภาพเสมอ</td></tr>
+    </table>
+  </details>
+</section>
+
+<footer>
+  <div><b>ห้องปฏิบัติการแสงดาว</b> — สื่อจำลองเชิงโต้ตอบประกอบเอกสารสรุปเข้ม เล่มที่ 4 ดาวฤกษ์ กาแล็กซี และเอกภพ</div>
+  <div style="margin-top:6px">เตรียมสอบคัดเลือกเข้าค่าย 1 สอวน. ดาราศาสตร์ · กลุ่มสาระการเรียนรู้วิทยาศาสตร์และเทคโนโลยี · โรงเรียนพรตพิทยพยัต</div>
+  <div style="margin-top:14px;color:#4d5880">ตัวเลขและขอบเขตเนื้อหาอ้างอิงตามหนังสือเรียนรายวิชาเพิ่มเติม โลก ดาราศาสตร์ และอวกาศ ของ สสวท.
+  ค่าที่ใช้ตลอดหน้านี้ตรงกับใบสรุปสูตรในเอกสารต้นฉบับทุกค่า</div>
+</footer>
+
+</div>
+<script>
+/* ============================================================
+   ห้องปฏิบัติการแสงดาว — สคริปต์ส่วนที่ 1
+   ค่าคงตัวทั้งหมดตรงกับใบสรุปสูตรในเอกสารสรุปเข้ม เล่มที่ 4
+   ============================================================ */
+const C_LIGHT = 3e8, H_PLANCK = 6.63e-34, WIEN = 2.9e6, T_SUN = 5800, M_SUN = 4.8, H0 = 70;
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+
+const SUP = {'-':'⁻','.':'.','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+const sup = n => String(n).split('').map(c=>SUP[c]||c).join('');
+function sci(x,d=1){
+  if(!isFinite(x)) return '—';
+  if(x===0) return '0';
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  const m = x/Math.pow(10,e);
+  return m.toFixed(d)+' × 10'+sup(e);
+}
+function nf(x,d=0){ return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function smart(x){
+  if(!isFinite(x)) return '—';
+  const a = Math.abs(x);
+  if(a===0) return '0';
+  if(a>=1e6 || a<1e-3) return sci(x,2);
+  if(a>=1000) return nf(x,0);
+  if(a>=10) return nf(x,1);
+  if(a>=1) return nf(x,2);
+  return nf(x,3);
+}
+
+/* ---- สีของวัตถุดำจากอุณหภูมิ ---- */
+function kelvinRGB(T){
+  const t = clamp(T,1000,40000)/100;
+  let r,g,b;
+  if(t<=66){ r=255; g=99.4708025861*Math.log(t)-161.1195681661; }
+  else { r=329.698727446*Math.pow(t-60,-0.1332047592); g=288.1221695283*Math.pow(t-60,-0.0755148492); }
+  if(t>=66) b=255; else if(t<=19) b=0; else b=138.5177312231*Math.log(t-10)-305.0447927307;
+  return [clamp(r,0,255)|0, clamp(g,0,255)|0, clamp(b,0,255)|0];
+}
+const rgbStr = (a,alpha=1) => `rgba(${a[0]},${a[1]},${a[2]},${alpha})`;
+
+/* ---- ชนิดสเปกตรัม ---- */
+function specClass(T){
+  if(T>30000) return {c:'O',color:'น้ำเงิน',hex:'#8fa8ff'};
+  if(T>10000) return {c:'B',color:'น้ำเงินขาว',hex:'#b6c8ff'};
+  if(T>=7500)  return {c:'A',color:'ขาว',hex:'#eef2ff'};
+  if(T>=6000)  return {c:'F',color:'ขาวอมเหลือง',hex:'#fff3d6'};
+  if(T>=5200)  return {c:'G',color:'เหลือง',hex:'#ffc85e'};
+  if(T>=3700)  return {c:'K',color:'ส้ม',hex:'#ff9d4d'};
+  return {c:'M',color:'แดง',hex:'#ff7059'};
+}
+/* ---- ย่านคลื่นจากความยาวคลื่นหน่วยเมตร ---- */
+function bandOf(lam){
+  if(lam < 1e-11) return {n:'รังสีแกมมา',hex:'#b07bff',atm:false,
+    tell:'เหตุการณ์รุนแรงที่สุดในเอกภพ เช่น การระเบิดรังสีแกมมา'};
+  if(lam < 1e-8) return {n:'รังสีเอกซ์',hex:'#8fa8ff',atm:false,
+    tell:'แก๊สร้อนหลายล้านเคลวิน รอบหลุมดำและในกระจุกกาแล็กซี'};
+  if(lam < 4e-7) return {n:'อัลตราไวโอเลต',hex:'#c3a8ff',atm:false,
+    tell:'ดาวฤกษ์อายุน้อยที่ร้อนจัด ถูกโอโซนในบรรยากาศดูดกลืน'};
+  if(lam <= 7e-7) return {n:'แสงที่ตามองเห็น',hex:'#ffd98a',atm:true,
+    tell:'ผิวของดาวฤกษ์ทั่วไป และเป็นย่านที่ดวงอาทิตย์แผ่มากที่สุด'};
+  if(lam < 1e-3) return {n:'อินฟราเรด',hex:'#ff7059',atm:false,
+    tell:'ทะลุฝุ่นได้ดี จึงใช้ส่องดูดาวที่กำลังก่อตัวภายในเนบิวลา'};
+  if(lam < 1) return {n:'ไมโครเวฟ',hex:'#ffb14d',atm:false,
+    tell:'รังสีพื้นหลังของเอกภพที่อุณหภูมิ 2.7 K'};
+  return {n:'คลื่นวิทยุ',hex:'#57d9a3',atm:true,
+    tell:'แก๊สไฮโดรเจนเย็นในกาแล็กซี พัลซาร์ และรังสีไมโครเวฟพื้นหลัง'};
+}
+function atmPass(lam){
+  if(lam>=3e-7 && lam<=1.1e-6) return true;      // หน้าต่างแสง
+  if(lam>=1e-2 && lam<=3e1) return true;         // หน้าต่างวิทยุ
+  return false;
+}
+
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+    r=Math.min(r,w/2,h/2);
+    this.moveTo(x+r,y); this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r);
+    this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath(); return this;
+  };
+}
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- โครงจัดการ canvas ---- */
+const CV = {};
+function reg(id,cssH,draw){ const cv=$(id); if(cv) CV[id]={cv,cssH,draw}; }
+function paint(id){
+  const o=CV[id]; if(!o) return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const w=Math.round(o.cv.clientWidth||600);
+  if(w<=0) return;
+  const H=(typeof o.cssH==='function')? o.cssH(w) : o.cssH;
+  if(o._w!==w||o._dpr!==dpr||o._h!==H){
+    o.cv.style.height=H+'px';
+    o.cv.width=Math.round(w*dpr); o.cv.height=Math.round(H*dpr);
+    o._w=w; o._dpr=dpr; o._h=H;
+  }
+  const ctx=o.cv.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,H);
+  o.draw(ctx,w,H);
+}
+const paintAll = () => Object.keys(CV).forEach(paint);
+let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(paintAll,120);});
+
+/* ============================================================
+   แผง 01 — สเปกตรัมคลื่นแม่เหล็กไฟฟ้า
+   ============================================================ */
+let emLam = 5e-7;
+function emUpdate(){
+  const b = bandOf(emLam), pass = atmPass(emLam);
+  const f = C_LIGHT/emLam, E = H_PLANCK*f;
+  $('emLv').textContent = emLam>=1 ? nf(emLam,2)+' m'
+      : emLam>=1e-3 ? nf(emLam*1e3,2)+' mm'
+      : emLam>=1e-6 ? nf(emLam*1e9,0)+' nm'
+      : sci(emLam,1)+' m';
+  $('emBand').textContent = b.n;
+  $('emBand').style.color = b.hex;
+  $('emLam').textContent = sci(emLam,1)+' m';
+  $('emF').textContent = sci(f,1)+' Hz';
+  $('emE').textContent = sci(E,1)+' J';
+  $('emAtm').textContent = pass ? 'ผ่านลงมาถึงพื้นได้' : 'ถูกดูดกลืนจนหมด';
+  $('emAtm').style.color = pass ? 'var(--ok)' : 'var(--M)';
+  $('emTel').textContent = pass ? 'ตั้งบนพื้นโลกได้' : 'ต้องเป็นกล้องโทรทรรศน์อวกาศ';
+  $('emTell').textContent = 'สิ่งที่ย่านนี้บอกเราเกี่ยวกับเอกภพ: '+b.tell;
+  paint('emCanvas');
+}
+$('emL').addEventListener('input',e=>{ emLam=Math.pow(10,parseFloat(e.target.value)); emUpdate(); });
+document.querySelectorAll('[data-em]').forEach(btn=>btn.addEventListener('click',()=>{
+  $('emL').value = btn.dataset.em; emLam = Math.pow(10,parseFloat(btn.dataset.em)); emUpdate();
+}));
+
+reg('emCanvas',330,(ctx,w,h)=>{
+  const L0=-13, L1=3, pad=14, gw=w-pad*2;
+  const X = lg => pad + (lg-L0)/(L1-L0)*gw;
+  const bands=[[-13,-11,'#b07bff','แกมมา'],[-11,-8,'#8fa8ff','เอกซ์'],[-8,-6.398,'#c3a8ff','UV'],
+    [-6.398,-6.155,'#ffd98a','ตาเห็น'],[-6.155,-3,'#ff7059','อินฟราเรด'],[-3,0,'#ffb14d','ไมโครเวฟ'],[0,3,'#57d9a3','วิทยุ']];
+  ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillStyle='#8e9bc8'; ctx.textAlign='left';
+  ctx.fillText('พลังงานสูง ความถี่สูง',pad,16);
+  ctx.textAlign='right'; ctx.fillText('พลังงานต่ำ ความถี่ต่ำ',w-pad,16);
+  // แถบสเปกตรัม
+  bands.forEach(b=>{
+    let x0=X(b[0]), x1=X(b[1]);
+    if(b[3]==='ตาเห็น'){                       // ย่านตามองเห็นแคบมาก ขยายให้พอมองเห็นบนจอ
+      const c=(x0+x1)/2; x0=c-5; x1=c+5;
+      const g=ctx.createLinearGradient(x0,0,x1,0);
+      ['#8b5cf6','#3b82f6','#22c55e','#eab308','#f97316','#ef4444'].forEach((c2,i,arr)=>g.addColorStop(i/(arr.length-1),c2));
+      ctx.fillStyle=g; ctx.fillRect(x0,24,x1-x0,52);
+      ctx.fillStyle='#ffd98a'; ctx.font='10px "IBM Plex Sans Thai"'; ctx.textAlign='left';
+      ctx.fillText('ตาเห็น',x1+6,20);
+      return;
+    }
+    ctx.fillStyle=b[2]; ctx.globalAlpha=.75; ctx.fillRect(x0,28,x1-x0,44); ctx.globalAlpha=1;
+    if(x1-x0>34){ ctx.fillStyle='#06101f'; ctx.textAlign='center'; ctx.font='11px "IBM Plex Sans Thai"';
+      ctx.fillText(b[3],(x0+x1)/2,55); }
+  });
+  // แกน
+  ctx.strokeStyle='#243157'; ctx.beginPath();
+  for(let e=-12;e<=2;e+=2){ const x=X(e); ctx.moveTo(x,72); ctx.lineTo(x,79); }
+  ctx.stroke();
+  ctx.fillStyle='#63709c'; ctx.textAlign='center'; ctx.font='10px "IBM Plex Mono"';
+  for(let e=-12;e<=2;e+=2) ctx.fillText('10'+sup(e),X(e),92);
+  ctx.fillText('ความยาวคลื่น (เมตร)',w/2,106);
+  // หน้าต่างบรรยากาศ
+  ctx.fillStyle='#8e9bc8'; ctx.textAlign='left'; ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillText('บรรยากาศโลกยอมให้ผ่านหรือไม่',pad,126);
+  ctx.fillStyle='rgba(120,130,170,.28)'; ctx.fillRect(pad,132,gw,22);
+  const win=[[-6.52,-5.96],[-2,1.48]];
+  win.forEach(v=>{ ctx.fillStyle='rgba(87,217,163,.55)';
+    const a=X(v[0]), b2=Math.max(X(v[1]),a+7); ctx.fillRect(a,132,b2-a,22); });
+  ctx.strokeStyle='rgba(87,217,163,.7)'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(X(-6.24),132); ctx.lineTo(X(-6.24)-26,120); ctx.lineTo(X(-6.24)-96,120); ctx.stroke();
+  ctx.fillStyle='#57d9a3'; ctx.textAlign='right'; ctx.font='10px "IBM Plex Sans Thai"';
+  ctx.fillText('หน้าต่างแสง',X(-6.24)-30,117);
+  ctx.fillStyle='#0a1a14'; ctx.textAlign='center';
+  ctx.fillText('หน้าต่างวิทยุ',X(-0.3),147);
+  // เครื่องหมายตำแหน่งปัจจุบัน
+  const lg=Math.log10(emLam), mx=X(lg), b=bandOf(emLam);
+  ctx.strokeStyle=b.hex; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(mx,24); ctx.lineTo(mx,158); ctx.stroke();
+  ctx.fillStyle=b.hex; ctx.beginPath(); ctx.moveTo(mx,20); ctx.lineTo(mx-6,10); ctx.lineTo(mx+6,10); ctx.closePath(); ctx.fill();
+  // คลื่นตัวอย่าง
+  const wl = clamp(10*Math.pow(emLam/1e-11,0.155),7,320);
+  const cy=235, amp=34;
+  ctx.strokeStyle=b.hex; ctx.lineWidth=2.2; ctx.beginPath();
+  for(let x=pad;x<=w-pad;x++){
+    const y=cy-amp*Math.sin((x-pad)/wl*Math.PI*2);
+    x===pad?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+  // ตัววัดหนึ่งความยาวคลื่น
+  ctx.strokeStyle='#63709c'; ctx.lineWidth=1; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(pad,cy+amp+16); ctx.lineTo(pad+wl,cy+amp+16); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(pad,cy+amp+11); ctx.lineTo(pad,cy+amp+21);
+  ctx.moveTo(pad+wl,cy+amp+11); ctx.lineTo(pad+wl,cy+amp+21); ctx.stroke();
+  ctx.fillStyle='#8e9bc8'; ctx.textAlign='left'; ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillText('หนึ่งความยาวคลื่น (สเกลเปรียบเทียบ)',pad+wl+10,cy+amp+20);
+  ctx.fillStyle='#63709c'; ctx.fillText('ทุกย่านเดินทางในสุญญากาศด้วยอัตราเร็ว c เท่ากัน ต่างกันเพียงความยาวคลื่นและความถี่',pad,h-10);
+});
+
+/* ============================================================
+   แผง 02 — กฎของวีน และกราฟวัตถุดำ
+   ============================================================ */
+function planck(lamNM,T){
+  const l=lamNM*1e-9, h=6.626e-34, c=3e8, k=1.381e-23;
+  return (2*h*c*c)/Math.pow(l,5)/(Math.exp(h*c/(l*k*T))-1);
+}
+let bbT=5800;
+function bbUpdate(){
+  const lam = WIEN/bbT;
+  const sc = specClass(bbT);
+  const rgb = kelvinRGB(bbT);
+  $('bbTv').textContent = nf(bbT,0)+' K';
+  $('bbLam').textContent = nf(lam,0)+' nm';
+  $('bbBand').textContent = bandOf(lam*1e-9).n;
+  $('bbColor').textContent = sc.color;
+  $('bbClass').textContent = sc.c;
+  $('bbClass').style.color = sc.hex;
+  $('bbFlux').textContent = smart(Math.pow(bbT/T_SUN,4))+' เท่า';
+  $('bbSwatch').style.background = `linear-gradient(90deg,#070b1e, ${rgbStr(rgb)} 45%, ${rgbStr(rgb)} 55%, #070b1e)`;
+  paint('bbCanvas');
+}
+$('bbT').addEventListener('input',e=>{ bbT=+e.target.value; bbUpdate(); });
+
+reg('bbCanvas',360,(ctx,w,h)=>{
+  const L=52,R=14,Tp=14,B=42, gw=w-L-R, gh=h-Tp-B;
+  const x0=Math.log10(100), x1=Math.log10(3000);
+  const yTop=Math.log10(planck(WIEN/40000,40000)), yBot=yTop-9;
+  const X = nm => L+(Math.log10(nm)-x0)/(x1-x0)*gw;
+  const Y = v => Tp+(yTop-Math.log10(v))/(yTop-yBot)*gh;
+  // แถบตามองเห็น
+  ctx.fillStyle='rgba(255,255,255,.07)'; ctx.fillRect(X(400),Tp,X(700)-X(400),gh);
+  // เส้นกริด
+  ctx.strokeStyle='#1a2244'; ctx.lineWidth=1;
+  [100,200,500,1000,2000,3000].forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),Tp);ctx.lineTo(X(v),Tp+gh);ctx.stroke();});
+  ctx.strokeStyle='#243157'; ctx.strokeRect(L,Tp,gw,gh);
+  ctx.fillStyle='#63709c'; ctx.font='10px "IBM Plex Mono"'; ctx.textAlign='center';
+  [100,200,500,1000,2000,3000].forEach(v=>ctx.fillText(nf(v),X(v),Tp+gh+16));
+  ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillText('ความยาวคลื่น (นาโนเมตร)',L+gw/2,h-8);
+  ctx.save(); ctx.translate(14,Tp+gh/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center';
+  ctx.fillText('ความเข้มการแผ่รังสี (สเกลลอการิทึม)',0,0); ctx.restore();
+  const curve=(T,color,lw,alpha)=>{
+    ctx.strokeStyle=color; ctx.lineWidth=lw; ctx.globalAlpha=alpha; ctx.beginPath();
+    let started=false;
+    for(let px=0;px<=gw;px++){
+      const nm=Math.pow(10,x0+(px/gw)*(x1-x0));
+      const y=Y(planck(nm,T));
+      if(y>Tp+gh+40) {started=false;continue;}
+      const yy=clamp(y,Tp-30,Tp+gh);
+      if(!started){ctx.moveTo(L+px,yy);started=true;} else ctx.lineTo(L+px,yy);
+    }
+    ctx.stroke(); ctx.globalAlpha=1;
+    const pk=WIEN/T;
+    if(pk>=100&&pk<=3000){ ctx.fillStyle=color; ctx.globalAlpha=alpha;
+      ctx.beginPath(); ctx.arc(X(pk),Y(planck(pk,T)),4,0,7); ctx.fill(); ctx.globalAlpha=1; }
+  };
+  curve(3000,'#ff7059',1.6,.5); curve(5800,'#ffc85e',1.6,.5); curve(10000,'#8fa8ff',1.6,.5);
+  const rgb=kelvinRGB(bbT);
+  curve(bbT,rgbStr(rgb),3,1);
+  // เส้นชี้ยอด
+  const pk=WIEN/bbT;
+  if(pk>=100&&pk<=3000){
+    ctx.strokeStyle=rgbStr(rgb,.6); ctx.setLineDash([4,4]); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(X(pk),Y(planck(pk,bbT))); ctx.lineTo(X(pk),Tp+gh); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=rgbStr(rgb); ctx.font='11px "IBM Plex Mono"'; ctx.textAlign='center';
+    ctx.fillText('λmax '+nf(pk,0)+' nm',clamp(X(pk),L+46,L+gw-46),Tp+12);
+  } else {
+    ctx.fillStyle=rgbStr(rgb); ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='left';
+    ctx.fillText('λmax = '+nf(pk,0)+' nm อยู่นอกกรอบภาพ ('+(pk<100?'สั้นกว่า 100 nm':'ยาวกว่า 3000 nm')+')',L+8,Tp+14);
+  }
+  ctx.fillStyle='rgba(255,255,255,.5)'; ctx.font='10px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  ctx.fillText('ตามองเห็น',(X(400)+X(700))/2,Tp+gh-8);
+});
+
+/* ============================================================
+   แผง 03 — สเตฟาน–โบลต์ซมันน์
+   ============================================================ */
+let sbR=1, sbT=5800;
+function sbUpdate(){
+  const p1=sbR*sbR, p2=Math.pow(sbT/T_SUN,4), L=p1*p2;
+  const sc=specClass(sbT);
+  $('sbRv').textContent = sbR>=100?nf(sbR,0):sbR>=1?nf(sbR,2):nf(sbR,3);
+  $('sbTv').textContent = nf(sbT,0)+' K';
+  $('sbP1').textContent = smart(p1);
+  $('sbP2').textContent = smart(p2);
+  $('sbL').textContent = smart(L)+' เท่า';
+  $('sbM').textContent = (M_SUN-2.5*Math.log10(L)).toFixed(1);
+  let kind;
+  if(L>1e4 && sbR>50) kind='ดาวยักษ์ใหญ่';
+  else if(sbR>=10) kind='ดาวยักษ์ '+sc.color;
+  else if(sbR<=0.1) kind='ดาวแคระขาว';
+  else if(sbT<3700) kind='ดาวแคระแดง';
+  else kind='ดาวลำดับหลักชนิด '+sc.c;
+  $('sbKind').textContent=kind;
+  paint('sbCanvas');
+}
+$('sbR').addEventListener('input',e=>{ sbR=Math.pow(10,parseFloat(e.target.value)); sbUpdate(); });
+$('sbT').addEventListener('input',e=>{ sbT=+e.target.value; sbUpdate(); });
+document.querySelectorAll('[data-sb]').forEach(btn=>btn.addEventListener('click',()=>{
+  const [r,t]=btn.dataset.sb.split(',').map(Number);
+  sbR=r; sbT=t; $('sbR').value=Math.log10(r); $('sbT').value=t; sbUpdate();
+}));
+
+reg('sbCanvas',330,(ctx,w,h)=>{
+  const rgb=kelvinRGB(sbT), maxR=Math.min(h*0.26,w*0.13);
+  let starPx,sunPx;
+  if(sbR>=1){ starPx=maxR; sunPx=Math.max(0.8,maxR/sbR); }
+  else { starPx=Math.max(0.8,maxR*sbR); sunPx=maxR; }
+  const cx1=w*0.28, cx2=w*0.72, cy=h*0.42;
+  // ดวงอาทิตย์อ้างอิง
+  const halo=(x,y,r,col,a)=>{
+    const g=ctx.createRadialGradient(x,y,r*0.55,x,y,r*1.9);
+    g.addColorStop(0,col.replace('ALPHA',a)); g.addColorStop(1,col.replace('ALPHA','0'));
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r*1.9,0,7); ctx.fill();
+  };
+  halo(cx1,cy,sunPx,'rgba(255,200,94,ALPHA)','0.30');
+  ctx.fillStyle='#ffc85e'; ctx.beginPath(); ctx.arc(cx1,cy,sunPx,0,7); ctx.fill();
+  // ดาวที่กำลังปรับ
+  const L=sbR*sbR*Math.pow(sbT/T_SUN,4);
+  const glow=clamp(0.10+0.16*Math.log10(Math.max(L,1e-4))/6+0.16,0.06,0.42);
+  halo(cx2,cy,starPx,'rgba('+rgb[0]+','+rgb[1]+','+rgb[2]+',ALPHA)',(glow*1.9).toFixed(2));
+  ctx.fillStyle=rgbStr(rgb); ctx.beginPath(); ctx.arc(cx2,cy,starPx,0,7); ctx.fill();
+  ctx.font='12px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  ctx.fillStyle='#8e9bc8';
+  ctx.fillText('ดวงอาทิตย์',cx1,h-30);
+  ctx.fillText('ดาวของคุณ',cx2,h-30);
+  ctx.font='11px "IBM Plex Mono"'; ctx.fillStyle='#63709c';
+  ctx.fillText('R = 1',cx1,h-14);
+  ctx.fillText('R = '+(sbR>=1?smart(sbR):nf(sbR,3)),cx2,h-14);
+  if(sunPx<2 || starPx<2){
+    ctx.fillStyle='#63709c'; ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+    ctx.fillText('อัตราส่วนขนาดจริง ดวงที่เล็กกว่าเล็กเกินกว่าจะแสดงได้บนจอ',w/2,20);
+  }
+});
+
+/* ============================================================
+   แผง 04 — โชติมาตร
+   ============================================================ */
+let mgA=1, mgB=6;
+function breakdown(d){
+  const n=Math.floor(d/5), r=+(d-n*5).toFixed(1);
+  const tbl={0:1,0.1:1.1,0.2:1.2,0.3:1.3,0.4:1.4,0.5:1.6,0.6:1.7,0.7:1.9,0.8:2.1,0.9:2.3,
+    1:2.5,1.5:4,2:6.3,2.5:10,3:15.8,3.5:25.1,4:40,4.5:63.1};
+  const key = Object.keys(tbl).map(Number).reduce((p,c)=>Math.abs(c-r)<Math.abs(p-r)?c:p,0);
+  let s = n>0 ? Array(n).fill('100').join(' × ') : '';
+  if(r>0.05) s += (s?' × ':'')+tbl[key];
+  return (s||'1') + '  (Δm = '+n+'×5'+(r>0.05?' + '+r.toFixed(1):'')+')';
+}
+function mgUpdate(){
+  const d=Math.abs(mgA-mgB), ratio=Math.pow(100,d/5);
+  $('mgAv').textContent=mgA.toFixed(1); $('mgBv').textContent=mgB.toFixed(1);
+  $('mgD').textContent=d.toFixed(1)+' ขั้น';
+  $('mgR').textContent= ratio>=1e6? sci(ratio,1)+' เท่า' : nf(ratio, ratio<10?1:0)+' เท่า';
+  $('mgBreak').textContent=breakdown(d);
+  $('mgWin').textContent = mgA===mgB?'สว่างเท่ากัน':(mgA<mgB?'ดาว A (โชติมาตรน้อยกว่า)':'ดาว B (โชติมาตรน้อยกว่า)');
+  paint('mgCanvas');
+}
+$('mgA').addEventListener('input',e=>{mgA=+e.target.value;mgUpdate();});
+$('mgB').addEventListener('input',e=>{mgB=+e.target.value;mgUpdate();});
+document.querySelectorAll('[data-mg]').forEach(btn=>btn.addEventListener('click',()=>{
+  const [a,b]=btn.dataset.mg.split(',').map(Number);
+  mgA=a;mgB=b;$('mgA').value=a;$('mgB').value=b;mgUpdate();
+}));
+
+reg('mgCanvas',300,(ctx,w,h)=>{
+  const bright=Math.min(mgA,mgB);
+  const draw=(cx,m,label)=>{
+    const rel=Math.pow(100,(bright-m)/5);              // 1 สำหรับดวงที่สว่างกว่า
+    const vis=Math.pow(clamp(rel,1e-6,1),1/2.6);       // บีบด้วยการรับรู้ของตา
+    const r=6+34*vis;
+    ctx.fillStyle=`rgba(255,240,200,${0.16*vis})`; ctx.beginPath(); ctx.arc(cx,h*0.42,r*3.2,0,7); ctx.fill();
+    ctx.fillStyle=`rgba(255,240,200,${0.3*vis})`; ctx.beginPath(); ctx.arc(cx,h*0.42,r*1.9,0,7); ctx.fill();
+    ctx.fillStyle=`rgba(255,250,235,${clamp(0.25+vis,0.12,1)})`; ctx.beginPath(); ctx.arc(cx,h*0.42,Math.max(2,r),0,7); ctx.fill();
+    ctx.textAlign='center'; ctx.fillStyle='#8e9bc8'; ctx.font='13px "IBM Plex Sans Thai"';
+    ctx.fillText(label,cx,h-52);
+    ctx.fillStyle='#ffc85e'; ctx.font='14px "IBM Plex Mono"';
+    ctx.fillText('m = '+m.toFixed(1),cx,h-32);
+    ctx.fillStyle='#63709c'; ctx.font='11px "IBM Plex Mono"';
+    ctx.fillText(rel>=1?'สว่างสัมพัทธ์ 1':'สว่างสัมพัทธ์ '+(rel<1e-3?sci(rel,1):nf(rel,3)),cx,h-14);
+  };
+  ctx.fillStyle='#0a1030'; ctx.fillRect(0,0,w,h);
+  for(let i=0;i<40;i++){ // ฉากดาวจาง
+    const x=(i*97)%w, y=(i*53)%(h-70)+10;
+    ctx.fillStyle='rgba(200,215,255,'+(0.05+0.06*((i%5)/5))+')';
+    ctx.fillRect(x,y,1.4,1.4);
+  }
+  draw(w*0.29,mgA,'ดาว A'); draw(w*0.71,mgB,'ดาว B');
+});
+
+/* ============================================================
+   แผง 05 — พารัลแลกซ์
+   ============================================================ */
+let pxD=10, pxBase=1, pxPlaying=true, pxPhase=0;
+const BASE_LABEL={1:'1 AU · โลก',2:'5.2 AU · ดาวพฤหัสบดี',3:'30 AU · ดาวเนปจูน'};
+const BASE_AU={1:1,2:5.2,3:30};
+function pxUpdate(){
+  const p=(1/pxD)*BASE_AU[pxBase];
+  $('pxDv').textContent = pxD<10?nf(pxD,1)+' pc':nf(pxD,0)+' pc';
+  $('pxBv').textContent = BASE_LABEL[pxBase];
+  $('pxP').textContent = p<0.01? p.toFixed(4)+'″' : p.toFixed(3)+'″';
+  $('pxLy').textContent = nf(pxD*3.26,1)+' ปีแสง';
+  const ok = p>=0.01;
+  $('pxOk').textContent = ok? (p>=0.05?'วัดได้สบาย':'วัดได้แบบก้ำกึ่ง') : 'เล็กเกินกว่าบรรยากาศจะยอม ต้องใช้ดาวเทียม';
+  $('pxOk').style.color = ok? 'var(--ok)':'var(--M)';
+  const km = 4.1/Math.max(p,0.0001);   // เหรียญบาทกว้าง 20 มม. เห็นเป็นมุม 1 พิลิปดาที่ระยะ 4.1 กม.
+  $('pxCoin').textContent = 'เหรียญบาทที่ระยะ '+(km>=1000?nf(km/1000,1)+' พัน':nf(km,0))+' กม.';
+}
+$('pxD').addEventListener('input',e=>{ pxD=Math.pow(10,parseFloat(e.target.value)); pxUpdate(); });
+$('pxB').addEventListener('input',e=>{ pxBase=+e.target.value; pxUpdate(); });
+document.querySelectorAll('[data-px]').forEach(btn=>btn.addEventListener('click',()=>{
+  pxD=+btn.dataset.px; $('pxD').value=Math.log10(pxD); pxUpdate();
+}));
+$('pxPlay').addEventListener('click',e=>{
+  pxPlaying=!pxPlaying; e.target.textContent = pxPlaying?'หยุดการเคลื่อนที่':'ให้โลกโคจรต่อ';
+  e.target.classList.toggle('on',!pxPlaying);
+});
+
+reg('pxCanvas',300,(ctx,w,h)=>{
+  const sunX=w*0.16, cy=h*0.5;
+  const orbitR=Math.min(38,w*0.07)*(pxBase===1?1:pxBase===2?1.5:2);
+  const starX=w*0.30+ (w*0.50) * (Math.log10(clamp(pxD,1,250))/2.4);
+  const bgX=w-24;
+  const ex=sunX, ey=cy+orbitR*Math.sin(pxPhase);
+  // ฉากดาวไกล
+  ctx.fillStyle='#63709c'; ctx.font='10px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  for(let i=0;i<7;i++){ const y=20+i*(h-40)/6;
+    ctx.fillStyle='rgba(180,200,255,.35)'; ctx.beginPath(); ctx.arc(bgX,y,2,0,7); ctx.fill(); }
+  ctx.save(); ctx.translate(bgX-8,cy); ctx.rotate(-Math.PI/2);
+  ctx.fillStyle='#63709c'; ctx.font='10px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  ctx.fillText('ฉากดาวไกล (ถือว่าอยู่นิ่ง)',0,0); ctx.restore();
+  // เส้นเล็งจากโลกผ่านดาวไปยังฉาก
+  const t=(bgX-ex)/(starX-ex);
+  const hitY=ey+(cy-ey)*t;
+  ctx.strokeStyle='rgba(255,200,94,.45)'; ctx.lineWidth=1; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(bgX,hitY); ctx.stroke(); ctx.setLineDash([]);
+  // วงโคจรโลก
+  ctx.strokeStyle='#2a3765'; ctx.setLineDash([3,4]); ctx.beginPath();
+  ctx.ellipse(sunX,cy,orbitR*0.42,orbitR,0,0,7); ctx.stroke(); ctx.setLineDash([]);
+  // ดวงอาทิตย์และโลก
+  ctx.fillStyle='rgba(255,200,94,.2)'; ctx.beginPath(); ctx.arc(sunX,cy,13,0,7); ctx.fill();
+  ctx.fillStyle='#ffc85e'; ctx.beginPath(); ctx.arc(sunX,cy,7,0,7); ctx.fill();
+  ctx.fillStyle='#5b9bf5'; ctx.beginPath(); ctx.arc(ex,ey,5,0,7); ctx.fill();
+  ctx.fillStyle='#8e9bc8'; ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  ctx.fillText('ดวงอาทิตย์',sunX,cy+orbitR+22);
+  ctx.fillText(pxPhase%(2*Math.PI)<Math.PI?'มกราคม':'กรกฎาคม',ex+34,ey+4);
+  // ดาวใกล้
+  ctx.fillStyle='rgba(255,220,140,.25)'; ctx.beginPath(); ctx.arc(starX,cy,10,0,7); ctx.fill();
+  ctx.fillStyle='#ffe9a8'; ctx.beginPath(); ctx.arc(starX,cy,5,0,7); ctx.fill();
+  ctx.fillStyle='#e6ebff'; ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillText('ดาวใกล้',starX,cy-18);
+  ctx.fillStyle='#63709c'; ctx.font='10px "IBM Plex Mono"';
+  ctx.fillText(nf(pxD,pxD<10?1:0)+' pc',starX,cy+22);
+});
+
+reg('pxSky',120,(ctx,w,h)=>{
+  const cx=w*0.5, cy=h*0.5;
+  const p=(1/pxD)*BASE_AU[pxBase];
+  const SCALE=30;                       // 1 พิลิปดา = 30 พิกเซล
+  const off=p*SCALE*Math.sin(pxPhase);
+  ctx.fillStyle='#050a1c'; ctx.fillRect(0,0,w,h);
+  [[-120,-28],[-72,26],[64,-30],[118,18],[-160,10],[150,-14]].forEach(d=>{
+    ctx.fillStyle='rgba(170,190,240,.4)'; ctx.beginPath(); ctx.arc(cx+d[0],cy+d[1],1.8,0,7); ctx.fill();
+  });
+  // จานพร่าจากบรรยากาศ ขนาดราว 1 พิลิปดา
+  const g=ctx.createRadialGradient(cx+off,cy,0,cx+off,cy,SCALE*0.62);
+  g.addColorStop(0,'rgba(255,235,170,.95)'); g.addColorStop(.35,'rgba(255,220,140,.4)'); g.addColorStop(1,'rgba(255,220,140,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx+off,cy,SCALE*0.62,0,7); ctx.fill();
+  ctx.strokeStyle='rgba(143,168,255,.45)'; ctx.setLineDash([3,3]); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.arc(cx,cy,SCALE,0,7); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(230,235,255,.5)';                 // ขีดอ้างอิงตำแหน่งกึ่งกลาง
+  ctx.beginPath(); ctx.moveTo(cx,cy-SCALE-6); ctx.lineTo(cx,cy-SCALE+2);
+  ctx.moveTo(cx,cy+SCALE-2); ctx.lineTo(cx,cy+SCALE+6); ctx.stroke();
+  ctx.fillStyle='#8e9bc8'; ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='left';
+  ctx.fillText('วงประ = ความพร่าจากการไหวของบรรยากาศ ราว 1 พิลิปดา',10,16);
+  ctx.fillStyle=(p>=0.01?'#57d9a3':'#ff7059'); ctx.textAlign='right'; ctx.font='11px "IBM Plex Mono"';
+  ctx.fillText('การขยับทั้งหมด 2p = '+(2*p).toFixed(3)+'″',w-10,16);
+});
+
+/* วนภาพเคลื่อนไหว */
+function loop(){
+  if(pxPlaying) pxPhase += 0.012;
+  paint('pxCanvas'); paint('pxSky');
+  hbTick();
+  requestAnimationFrame(loop);
+}
+</script>
+<script>
+/* ============================================================
+   แผง 06 — มอดุลัสระยะทาง
+   ============================================================ */
+function dmRows(){
+  const m=$('dmMode').value;
+  $('dmRow_m').style.display = m==='m'?'none':'block';
+  $('dmRow_M').style.display = m==='M'?'none':'block';
+  $('dmRow_d').style.display = m==='d'?'none':'block';
+}
+function dmGo(){
+  const mode=$('dmMode').value;
+  const m=parseFloat($('dmM1').value), M=parseFloat($('dmM2').value), d=parseFloat($('dmD').value);
+  let out=[], res={};
+  if(mode==='M'){
+    if(!(d>0)) { $('dmWork').textContent='ระยะทางต้องมากกว่า 0 พาร์เซก'; $('dmExtra').innerHTML=''; return; }
+    const lg=Math.log10(d), Mv=m-5*lg+5;
+    out=['ใช้  M = m − 5 log d + 5',
+         'log d = log '+smart(d)+' = '+lg.toFixed(3),
+         'M = '+m+' − 5('+lg.toFixed(3)+') + 5',
+         'M = '+Mv.toFixed(2)];
+    res={M:Mv,d:d,m:m};
+  } else if(mode==='d'){
+    const lg=(m-M+5)/5, dv=Math.pow(10,lg);
+    out=['ใช้  m − M = 5 log d − 5',
+         (m)+' − ('+M+') = 5 log d − 5',
+         (m-M).toFixed(2)+' + 5 = 5 log d',
+         'log d = '+lg.toFixed(3),
+         'd = 10^'+lg.toFixed(3)+' = '+smart(dv)+' พาร์เซก'];
+    res={M:M,d:dv,m:m};
+  } else {
+    if(!(d>0)) { $('dmWork').textContent='ระยะทางต้องมากกว่า 0 พาร์เซก'; $('dmExtra').innerHTML=''; return; }
+    const lg=Math.log10(d), mv=M+5*lg-5;
+    out=['ใช้  m = M + 5 log d − 5',
+         'log d = '+lg.toFixed(3),
+         'm = '+M+' + 5('+lg.toFixed(3)+') − 5',
+         'm = '+mv.toFixed(2)];
+    res={M:M,d:d,m:mv};
+  }
+  $('dmWork').innerHTML = out.map((l,i)=>
+    (i===out.length-1?'<span style="color:var(--G);font-size:17px">'+l+'</span>':l)).join('<br>');
+  const L=Math.pow(100,(M_SUN-res.M)/5);
+  const seen = res.m<=6 ? 'มองเห็นด้วยตาเปล่าได้ในที่มืดสนิท' : 'จางเกินกว่าตาเปล่าจะเห็น ต้องใช้กล้อง';
+  $('dmExtra').innerHTML =
+    '<div class="rline"><span>ระยะทาง</span><b>'+smart(res.d)+' pc = '+smart(res.d*3.26)+' ปีแสง</b></div>'+
+    '<div class="rline"><span>กำลังส่องสว่าง L/L<sub>☉</sub> = 100<sup>(4.8−M)÷5</sup></span><b>'+smart(L)+' เท่า</b></div>'+
+    '<div class="rline"><span>ความสว่างที่เห็นจากโลก</span><b>'+seen+'</b></div>'+
+    (Math.abs(res.d-10)<0.01?'<div class="rline"><span>ตรวจสอบสูตร</span><b style="color:var(--ok)">ที่ระยะ 10 pc พอดี m ต้องเท่ากับ M เสมอ</b></div>':'');
+}
+$('dmMode').addEventListener('change',()=>{dmRows();dmGo();});
+$('dmGo').addEventListener('click',dmGo);
+['dmM1','dmM2','dmD'].forEach(id=>$(id).addEventListener('input',dmGo));
+
+/* ============================================================
+   แผง 07 — แผนภาพ H–R
+   ============================================================ */
+let hrT=5800, hrL=1;
+const MS=[[42000,5.0e5],[30000,5.2e4],[22000,1.2e4],[18800,1.7e3],[15200,830],[12300,260],
+  [9700,40],[8080,12.5],[7220,6.2],[6510,2.7],[5920,1.5],[5770,1.0],[5270,0.42],[4440,0.15],
+  [3870,0.077],[3550,0.038],[3160,0.0079],[2600,0.0009]];
+const NAMED=[['ดวงอาทิตย์',5800,1],['ซิริอุส A',9940,25],['เวกา',9600,40],['บีเทลจุส',3500,90000],
+  ['ไรเจล',12100,120000],['อาร์คตูรัส',4290,170],['พร็อกซิมา',3042,0.0017],['ซิริอุส B',25200,0.056],
+  ['อัลเดบารัน',3900,440],['สไปกา',22400,20500]];
+function hrUpdate(){
+  const R=Math.sqrt(hrL)/Math.pow(hrT/T_SUN,2);
+  const sc=specClass(hrT), M=M_SUN-2.5*Math.log10(hrL);
+  $('hrTv').textContent=nf(hrT,0)+' K';
+  $('hrLv').textContent=smart(hrL);
+  $('hrR').textContent=smart(R);
+  $('hrCls').textContent=sc.c; $('hrCls').style.color=sc.hex;
+  $('hrM').textContent=M.toFixed(1);
+  // หาว่าอยู่ห่างจากแถบลำดับหลักแค่ไหน
+  let msL=1;
+  for(let i=0;i<MS.length-1;i++){
+    if(hrT<=MS[i][0]&&hrT>=MS[i+1][0]){
+      const f=(Math.log10(hrT)-Math.log10(MS[i+1][0]))/(Math.log10(MS[i][0])-Math.log10(MS[i+1][0]));
+      msL=Math.pow(10,Math.log10(MS[i+1][1])+f*(Math.log10(MS[i][1])-Math.log10(MS[i+1][1])));
+    }
+  }
+  const dex=Math.log10(hrL/msL);
+  let zone,core;
+  if(Math.abs(dex)<0.55){ zone='แถบลำดับหลัก'; core='หลอมไฮโดรเจนเป็นฮีเลียมที่แก่นกลาง'; }
+  else if(dex>0){
+    if(hrL>=1e4){ zone='ดาวยักษ์ใหญ่'; core='หลอมธาตุหนักไล่ขึ้นไป กำลังจะระเบิดเป็นซูเปอร์โนวา'; }
+    else { zone=(hrT<5200?'ดาวยักษ์แดง':'ดาวยักษ์'); core='ไฮโดรเจนที่แก่นหมดแล้ว กำลังหลอมฮีเลียมหรือหลอมในเปลือก'; }
+  } else {
+    if(R<0.05){ zone='ดาวแคระขาว'; core='ไม่มีฟิวชันแล้ว ได้แต่เย็นลงเรื่อย ๆ'; }
+    else { zone='ใต้แถบลำดับหลัก'; core='บริเวณที่แทบไม่มีดาวจริงอยู่'; }
+  }
+  $('hrZone').textContent=zone; $('hrCore').textContent=core;
+  paint('hrCanvas');
+}
+$('hrT').addEventListener('input',e=>{hrT=Math.pow(10,parseFloat(e.target.value));hrUpdate();});
+$('hrL').addEventListener('input',e=>{hrL=Math.pow(10,parseFloat(e.target.value));hrUpdate();});
+document.querySelectorAll('[data-hr]').forEach(b=>b.addEventListener('click',()=>{
+  const [t,l]=b.dataset.hr.split(',').map(Number);
+  hrT=t; hrL=l; $('hrT').value=Math.log10(t); $('hrL').value=Math.log10(l); hrUpdate();
+}));
+
+reg('hrCanvas',430,(ctx,w,h)=>{
+  const L=54,R=16,Tp=26,B=44, gw=w-L-R, gh=h-Tp-B;
+  const lx0=Math.log10(40000), lx1=Math.log10(2500);
+  const X=T=>L+(lx0-Math.log10(T))/(lx0-lx1)*gw;
+  const Y=l=>Tp+(6-Math.log10(l))/10*gh;
+  ctx.fillStyle='#060b1c'; ctx.fillRect(L,Tp,gw,gh);
+  ctx.strokeStyle='#151d3d'; ctx.lineWidth=1;
+  for(let e=-4;e<=6;e+=2){ ctx.beginPath(); ctx.moveTo(L,Y(Math.pow(10,e))); ctx.lineTo(L+gw,Y(Math.pow(10,e))); ctx.stroke(); }
+  [40000,20000,10000,7000,5000,3500,2500].forEach(t=>{ctx.beginPath();ctx.moveTo(X(t),Tp);ctx.lineTo(X(t),Tp+gh);ctx.stroke();});
+  // แถบสีของชนิดสเปกตรัม
+  const cls=[['O',40000,30000,'#8fa8ff'],['B',30000,10000,'#b6c8ff'],['A',10000,7500,'#eef2ff'],
+    ['F',7500,6000,'#fff3d6'],['G',6000,5200,'#ffc85e'],['K',5200,3700,'#ff9d4d'],['M',3700,2500,'#ff7059']];
+  cls.forEach(c=>{ const x0=X(c[1]),x1=X(c[2]);
+    ctx.fillStyle=c[3]; ctx.globalAlpha=.8; ctx.fillRect(x0,Tp-14,x1-x0,9); ctx.globalAlpha=1;
+    if(x1-x0>13){ctx.fillStyle=c[3];ctx.font='11px "IBM Plex Mono"';ctx.textAlign='center';ctx.fillText(c[0],(x0+x1)/2,Tp-19);}
+  });
+  // บริเวณต่าง ๆ
+  const region=(t1,t2,l1,l2,fill,label,lc)=>{
+    const x0=X(t1),x1=X(t2),y0=Y(l2),y1=Y(l1);
+    ctx.fillStyle=fill; ctx.beginPath();
+    ctx.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(x1-x0)/2,Math.abs(y1-y0)/2,0,0,7); ctx.fill();
+    ctx.fillStyle=lc; ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+    ctx.fillText(label,(x0+x1)/2,(y0+y1)/2+4);
+  };
+  region(20000,2900,3e4,3e5,'rgba(200,150,255,.18)','ดาวยักษ์ใหญ่','rgba(214,182,255,.9)');
+  region(5200,3000,30,2e3,'rgba(255,112,89,.18)','ดาวยักษ์แดง','rgba(255,150,130,.95)');
+  region(30000,7000,3e-4,2e-2,'rgba(200,220,255,.16)','ดาวแคระขาว','rgba(210,225,255,.9)');
+  // แถบลำดับหลัก
+  ctx.strokeStyle='rgba(143,168,255,.30)'; ctx.lineWidth=26; ctx.lineCap='round'; ctx.beginPath();
+  MS.forEach((p,i)=>{ i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])); });
+  ctx.stroke();
+  ctx.strokeStyle='rgba(143,168,255,.75)'; ctx.lineWidth=2; ctx.beginPath();
+  MS.forEach((p,i)=>{ i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])); });
+  ctx.stroke(); ctx.lineCap='butt';
+  ctx.save(); ctx.translate(X(9000),Y(60)); ctx.rotate(0.62);
+  ctx.fillStyle='rgba(180,200,255,.95)'; ctx.font='12px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  ctx.fillText('แถบลำดับหลัก',0,0); ctx.restore();
+  // ดาวจริงที่รู้จัก
+  NAMED.forEach(s=>{
+    const x=X(s[1]),y=Y(s[2]);
+    if(x<L||x>L+gw||y<Tp||y>Tp+gh) return;
+    ctx.fillStyle=rgbStr(kelvinRGB(s[1]),.95); ctx.beginPath(); ctx.arc(x,y,3.4,0,7); ctx.fill();
+    ctx.fillStyle='rgba(200,212,245,.75)'; ctx.font='10px "IBM Plex Sans Thai"'; ctx.textAlign='left';
+    ctx.fillText(s[0],x+6,y+3);
+  });
+  // ดาวของผู้ใช้
+  const ux=clamp(X(hrT),L,L+gw), uy=clamp(Y(hrL),Tp,Tp+gh);
+  ctx.strokeStyle='rgba(255,200,94,.35)'; ctx.setLineDash([3,4]); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(L,uy); ctx.lineTo(ux,uy); ctx.lineTo(ux,Tp+gh); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,200,94,.25)'; ctx.beginPath(); ctx.arc(ux,uy,12,0,7); ctx.fill();
+  ctx.fillStyle='#ffc85e'; ctx.beginPath(); ctx.arc(ux,uy,6,0,7); ctx.fill();
+  ctx.strokeStyle='#06101f'; ctx.lineWidth=1.5; ctx.stroke();
+  // แกน
+  ctx.strokeStyle='#243157'; ctx.lineWidth=1; ctx.strokeRect(L,Tp,gw,gh);
+  ctx.fillStyle='#63709c'; ctx.font='10px "IBM Plex Mono"'; ctx.textAlign='center';
+  [40000,20000,10000,7000,5000,3500,2500].forEach(t=>ctx.fillText(nf(t),X(t),Tp+gh+15));
+  ctx.textAlign='right';
+  for(let e=-4;e<=6;e+=2) ctx.fillText('10'+sup(e),L-6,Y(Math.pow(10,e))+4);
+  ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  ctx.fillText('อุณหภูมิผิว (เคลวิน) — เพิ่มขึ้นไปทางซ้าย',L+gw/2,h-10);
+  ctx.save(); ctx.translate(14,Tp+gh/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center';
+  ctx.fillText('กำลังส่องสว่าง (เท่าของดวงอาทิตย์)',0,0); ctx.restore();
+});
+(function hrDrag(){
+  const cv=$('hrCanvas'); let down=false;
+  const set=ev=>{
+    const r=cv.getBoundingClientRect();
+    const w=r.width,h=r.height,L=54,R=16,Tp=26,B=44,gw=w-L-R,gh=h-Tp-B;
+    const px=clamp(ev.clientX-r.left,L,L+gw), py=clamp(ev.clientY-r.top,Tp,Tp+gh);
+    const lx0=Math.log10(40000),lx1=Math.log10(2500);
+    hrT=Math.pow(10,lx0-(px-L)/gw*(lx0-lx1));
+    hrL=Math.pow(10,6-(py-Tp)/gh*10);
+    $('hrT').value=Math.log10(hrT); $('hrL').value=Math.log10(hrL);
+    hrUpdate();
+  };
+  cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);set(e);});
+  cv.addEventListener('pointermove',e=>{if(down){e.preventDefault();set(e);}});
+  cv.addEventListener('pointerup',()=>down=false);
+  cv.addEventListener('pointercancel',()=>down=false);
+})();
+
+/* ============================================================
+   แผง 08 — วิวัฒนาการตามมวล
+   ============================================================ */
+let evM=1;
+function evUpdate(){
+  const M=evM;
+  const life=1e10/Math.pow(M,2.5);
+  const L=Math.pow(M,3.5);
+  const low=M<8;
+  $('evMv').textContent = M<1?nf(M,2):nf(M,1);
+  $('evPath').textContent = low?'สายมวลน้อย (น้อยกว่า 8 เท่า)':'สายมวลมาก (มากกว่า 8 เท่า)';
+  $('evAge').textContent = life>=1e9? nf(life/1e9,1)+' พันล้านปี' : life>=1e6? nf(life/1e6,0)+' ล้านปี' : sci(life,1)+' ปี';
+  $('evL').textContent = smart(L)+' เท่า';
+  $('evEnd').textContent = M<8?'ดาวแคระขาว':(M<25?'ดาวนิวตรอน':'หลุมดำ');
+  $('evEl').textContent = M<0.5?'แทบไม่เกินฮีเลียม':(M<8?'ถึงคาร์บอนและออกซิเจน':'ไล่ขึ้นไปจนถึงเหล็ก แล้วระเบิดสร้างธาตุที่หนักกว่าเหล็ก');
+  let tell;
+  if(M<0.5) tell='ดาวแคระแดงอายุยืนกว่าอายุปัจจุบันของเอกภพเสียอีก จึงยังไม่เคยมีดวงไหนตายเลยนับตั้งแต่บิกแบง';
+  else if(M<8) tell='เส้นทางเดียวกับดวงอาทิตย์ จบด้วยการสลัดเปลือกเป็นเนบิวลาดาวเคราะห์ เหลือแก่นร้อนเปลือยที่ค่อย ๆ เย็นลงตลอดกาล';
+  else if(M<25) tell='แก่นเหล็กยุบตัวในเวลาไม่ถึงวินาที เกิดซูเปอร์โนวา เหลือดาวนิวตรอนเส้นผ่านศูนย์กลางราว 20 กิโลเมตร';
+  else tell='แรงโน้มถ่วงชนะทุกแรงต้าน ยุบตัวต่อจนแม้แสงก็หนีไม่พ้น ตรวจพบได้จากผลที่มีต่อวัตถุรอบข้างเท่านั้น';
+  $('evTell').textContent=tell;
+  paint('evCanvas');
+}
+$('evM').addEventListener('input',e=>{evM=Math.pow(10,parseFloat(e.target.value));evUpdate();});
+document.querySelectorAll('[data-ev]').forEach(b=>b.addEventListener('click',()=>{
+  evM=+b.dataset.ev; $('evM').value=Math.log10(evM); evUpdate();
+}));
+
+reg('evCanvas',w=> w<600?520:330,(ctx,W0,H0c)=>{
+  if(W0<600) return evTall(ctx,W0,H0c);
+  const VW=580, sc0=Math.min(1,W0/VW);
+  ctx.save(); ctx.scale(sc0,sc0);
+  const w=W0/sc0, h=H0c/sc0;
+  const low=evM<8;
+  const RED='#ff7059', PUR='#c8a2ff';
+  const box=(x,y,bw,bh,title,sub,on,col)=>{
+    ctx.fillStyle= on? 'rgba(255,200,94,.13)' : 'rgba(255,255,255,.03)';
+    ctx.strokeStyle= on? (col||'#ffc85e') : '#243157';
+    ctx.lineWidth= on?2:1;
+    ctx.beginPath(); ctx.roundRect(x,y,bw,bh,9); ctx.fill(); ctx.stroke();
+    ctx.textAlign='center';
+    ctx.fillStyle= on? '#e6ebff':'#4d5880'; ctx.font='12px "IBM Plex Sans Thai"';
+    ctx.fillText(title,x+bw/2,y+bh/2+(sub?-2:4));
+    if(sub){ ctx.fillStyle= on? '#8e9bc8':'#39456f'; ctx.font='10px "IBM Plex Sans Thai"';
+      ctx.fillText(sub,x+bw/2,y+bh/2+13); }
+  };
+  const arrow=(x1,y1,x2,y2,on,col)=>{
+    ctx.strokeStyle= on? (col||'#ffc85e'):'#243157'; ctx.lineWidth= on?2:1;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.fillStyle= on? (col||'#ffc85e'):'#243157';
+    ctx.beginPath(); ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-8*Math.cos(a-0.4),y2-8*Math.sin(a-0.4));
+    ctx.lineTo(x2-8*Math.cos(a+0.4),y2-8*Math.sin(a+0.4)); ctx.closePath(); ctx.fill();
+  };
+  const gap=16, pad=8, bw=(w-pad*2-gap*4)/5, bh=46;
+  const cx=i=>pad+i*(bw+gap);
+  const cy=h*0.46, yT=cy-64, yB=cy+64;
+  const col= low? RED : PUR;
+  box(cx(0),cy-bh/2,bw,bh,'เนบิวลา','กลุ่มแก๊สและฝุ่น',true);
+  arrow(cx(0)+bw+2,cy,cx(1)-4,cy,true);
+  box(cx(1),cy-bh/2,bw,bh,'ดาวฤกษ์ก่อนเกิด','ยุบตัวและร้อนขึ้น',true);
+  arrow(cx(1)+bw+2,cy,cx(2)-4,cy,true);
+  box(cx(2),cy-bh/2,bw,bh,'แถบลำดับหลัก','หลอมไฮโดรเจน',true);
+  arrow(cx(2)+bw+2,cy,cx(3)-4,low?yT+6:yB-6,true,col);
+  box(cx(3),yT-bh/2,bw,bh,'ดาวยักษ์แดง','มวลน้อยกว่า 8 เท่า',low,RED);
+  box(cx(3),yB-bh/2,bw,bh,'ดาวยักษ์ใหญ่แดง','มวลมากกว่า 8 เท่า',!low,PUR);
+  const yr= low? yT : yB;
+  arrow(cx(3)+bw+2,yr,cx(4)-4,yr,true,col);
+  box(cx(4),yr-bh/2,bw,bh, low?'เนบิวลาดาวเคราะห์':'ซูเปอร์โนวา',
+      low?'สลัดเปลือกนอก':'ปลดปล่อยธาตุหนัก',true,col);
+  const y5= low? yr+64 : yr-64;
+  arrow(cx(4)+bw/2, yr+(low?bh/2+2:-bh/2-2), cx(4)+bw/2, y5+(low?-bh/2-4:bh/2+4),true,col);
+  box(cx(4),y5-bh/2,bw,bh, low?'ดาวแคระขาว':(evM<25?'ดาวนิวตรอน':'หลุมดำ'),
+      low?'จบด้วยการเย็นลง':(evM<25?'มวล 8–25 เท่า':'มวลเกิน 25 เท่า'),true,col);
+  ctx.textAlign='left'; ctx.fillStyle='#63709c'; ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillText('มวลตอนเกิดเป็นตัวกำหนดทุกอย่างที่เหลือ ยิ่งมวลมาก ยิ่งร้อน ยิ่งสว่าง และยิ่งอายุสั้น',pad,h-8);
+  ctx.restore();
+});
+
+function evTall(ctx,w,h){
+  const low=evM<8, RED='#ff7059', PUR='#c8a2ff', col=low?RED:PUR;
+  const bw=Math.min(250,w-40), bh=48, gap=26, x=(w-bw)/2;
+  const chain=[
+    ['เนบิวลา','กลุ่มแก๊สและฝุ่น','#ffc85e'],
+    ['ดาวฤกษ์ก่อนเกิด','ยุบตัวและร้อนขึ้น','#ffc85e'],
+    ['แถบลำดับหลัก','หลอมไฮโดรเจน','#ffc85e'],
+    [low?'ดาวยักษ์แดง':'ดาวยักษ์ใหญ่แดง', low?'มวลน้อยกว่า 8 เท่า':'มวลมากกว่า 8 เท่า',col],
+    [low?'เนบิวลาดาวเคราะห์':'ซูเปอร์โนวา', low?'สลัดเปลือกนอก':'ปลดปล่อยธาตุหนัก',col],
+    [low?'ดาวแคระขาว':(evM<25?'ดาวนิวตรอน':'หลุมดำ'), low?'จบด้วยการเย็นลง':(evM<25?'มวล 8–25 เท่า':'มวลเกิน 25 เท่า'),col]
+  ];
+  let y=14;
+  chain.forEach((c,i)=>{
+    ctx.fillStyle='rgba(255,200,94,.13)'; ctx.strokeStyle=c[2]; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.roundRect(x,y,bw,bh,10); ctx.fill(); ctx.stroke();
+    ctx.textAlign='center'; ctx.fillStyle='#e6ebff'; ctx.font='13px "IBM Plex Sans Thai"';
+    ctx.fillText(c[0],x+bw/2,y+bh/2-1);
+    ctx.fillStyle='#8e9bc8'; ctx.font='11px "IBM Plex Sans Thai"';
+    ctx.fillText(c[1],x+bw/2,y+bh/2+15);
+    if(i<chain.length-1){
+      const y1=y+bh+3, y2=y+bh+gap-5;
+      ctx.strokeStyle=chain[i+1][2]; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(x+bw/2,y1); ctx.lineTo(x+bw/2,y2); ctx.stroke();
+      ctx.fillStyle=chain[i+1][2];
+      ctx.beginPath(); ctx.moveTo(x+bw/2,y2+5); ctx.lineTo(x+bw/2-6,y2-3); ctx.lineTo(x+bw/2+6,y2-3);
+      ctx.closePath(); ctx.fill();
+    }
+    y+=bh+gap;
+  });
+}
+
+/* ============================================================
+   แผง 09 — มาตรวัดจักรวาล
+   ============================================================ */
+const SCALES=[
+  {ly:1.58e-5,n:'วงโคจรของโลก',k:'1 หน่วยดาราศาสตร์',d:'แสงจากดวงอาทิตย์ใช้เวลา 8 นาทีมาถึงเรา ระยะนี้คือฐานที่เราใช้วัดพารัลแลกซ์ของดาวทุกดวง'},
+  {ly:1.2e-3,n:'ระบบสุริยะ',k:'ราว 80 หน่วยดาราศาสตร์',d:'ขอบเขตของวงโคจรดาวเคราะห์ทั้งหมด เล็กจนแทบเป็นจุดเดียวเมื่อเทียบกับระยะห่างระหว่างดาว'},
+  {ly:4.2,n:'ดาวที่ใกล้ที่สุด',k:'พร็อกซิมาเซนทอรี',d:'มุมพารัลแลกซ์ 0.77 พิลิปดา ซึ่งยังไม่ถึง 1 พิลิปดา แม้จะเป็นดาวที่ใกล้ที่สุดแล้วก็ตาม'},
+  {ly:326,n:'ละแวกที่วัดพารัลแลกซ์ได้จากพื้นโลก',k:'ราว 100 พาร์เซก',d:'ถ้าย่อกาแล็กซีทั้งกาแล็กซีลงเป็นสนามฟุตบอล ดาวทั้งหมดที่เราวัดพารัลแลกซ์ได้จะอยู่ในวงกลมขนาดเหรียญบาทเท่านั้น'},
+  {ly:1e4,n:'กระจุกดาวและเนบิวลา',k:'บริเวณกำเนิดดาว',d:'ย่านที่แก๊สและฝุ่นหนาแน่นพอจะยุบตัวเป็นดาวรุ่นใหม่ ต้องใช้อินฟราเรดจึงจะมองทะลุฝุ่นเข้าไปเห็นได้'},
+  {ly:1e5,n:'ทางช้างเผือก',k:'กาแล็กซีกังหันมีคาน',d:'ดาวฤกษ์ราว 1–4 แสนล้านดวง ดวงอาทิตย์อยู่ห่างใจกลาง 26,000 ปีแสง โคจรครบรอบใช้เวลา 230 ล้านปี ที่ใจกลางมีหลุมดำมวลยิ่งยวดราว 4 ล้านเท่าของดวงอาทิตย์'},
+  {ly:1e7,n:'กลุ่มท้องถิ่น',k:'ราว 50 กาแล็กซี',d:'สมาชิกใหญ่ที่สุดคือกาแล็กซีแอนดรอเมดาซึ่งอยู่ห่าง 2.5 ล้านปีแสง รองลงมาคือทางช้างเผือก'},
+  {ly:5e7,n:'กระจุกกาแล็กซี',k:'เช่น กระจุกเวอร์โก',d:'มีสมาชิกกว่า 1,000 กาแล็กซี ยึดกันไว้ด้วยแรงโน้มถ่วง ในกระจุกมีแก๊สร้อนหลายล้านเคลวินที่ต้องสังเกตด้วยรังสีเอกซ์'},
+  {ly:5.2e8,n:'กระจุกใหญ่ยิ่งยวดลาเนียเคอา',k:'บ้านของกลุ่มท้องถิ่น',d:'โครงสร้างที่กลุ่มท้องถิ่นเป็นสมาชิกอยู่ กินอาณาบริเวณหลายร้อยล้านปีแสง'},
+  {ly:1e10,n:'โครงสร้างใยเอกภพ',k:'ใยและช่องว่าง',d:'กาแล็กซีเรียงตัวเป็นเส้นใยล้อมรอบช่องว่างขนาดมหึมาที่แทบไม่มีอะไรเลย เป็นโครงสร้างที่ใหญ่ที่สุดเท่าที่รู้จัก'},
+  {ly:9.3e10,n:'เอกภพที่สังเกตได้',k:'อายุ 13,800 ล้านปี',d:'ขอบเขตที่แสงเดินทางมาถึงเราได้นับตั้งแต่บิกแบง ไกลกว่านี้เราไม่มีทางเห็น เพราะแสงยังเดินทางมาไม่ถึง'}
+];
+let csIdx=5;
+function csUpdate(v){
+  let best=0,bd=1e9;
+  SCALES.forEach((s,i)=>{const d=Math.abs(Math.log10(s.ly)-v); if(d<bd){bd=d;best=i;}});
+  csIdx=best;
+  const s=SCALES[best];
+  $('csSv').textContent = s.ly<1? nf(s.ly*63241,0)+' AU' : s.ly>=1e6? sci(s.ly,1)+' ปีแสง' : nf(s.ly,0)+' ปีแสง';
+  $('csName').textContent=s.n; $('csKind').textContent=s.k; $('csDesc').textContent=s.d;
+  $('csSize').textContent= s.ly<1? nf(s.ly*63241,0)+' AU ('+sci(s.ly,1)+' ปีแสง)' : sci(s.ly,1)+' ปีแสง';
+  const t=s.ly;
+  $('csTime').textContent = t<1? nf(t*365.25,1)+' วัน' : t<1e6? nf(t,0)+' ปี' : sci(t,1)+' ปี';
+  $('csRatio').textContent = smart(s.ly/1.2e-3)+' เท่า';
+  paint('csCanvas');
+}
+$('csS').addEventListener('input',e=>csUpdate(parseFloat(e.target.value)));
+
+reg('csCanvas',300,(ctx,w,h)=>{
+  const pad=16, gw=w-pad*2, y0=40;
+  const v0=Math.log10(SCALES[0].ly), v1=Math.log10(SCALES[SCALES.length-1].ly);
+  const X=v=>pad+(v-v0)/(v1-v0)*gw;
+  ctx.strokeStyle='#243157'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(pad,y0); ctx.lineTo(w-pad,y0); ctx.stroke();
+  SCALES.forEach((s,i)=>{
+    const x=X(Math.log10(s.ly)), on=(i===csIdx);
+    ctx.fillStyle= on? '#ffc85e':'#39456f';
+    ctx.beginPath(); ctx.arc(x,y0,on?7:3.5,0,7); ctx.fill();
+    if(on){ ctx.strokeStyle='rgba(255,200,94,.35)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(x,y0,13,0,7); ctx.stroke(); }
+  });
+  ctx.fillStyle='#63709c'; ctx.font='10px "IBM Plex Sans Thai"'; ctx.textAlign='left';
+  ctx.fillText('เล็ก',pad,y0-16); ctx.textAlign='right'; ctx.fillText('ใหญ่',w-pad,y0-16);
+  // วงกลมเปรียบเทียบกับระดับก่อนหน้า
+  const cx=w/2, cy=h*0.58, big=Math.min(h*0.24,gw*0.18);
+  const prev = csIdx>0? SCALES[csIdx-1].ly : SCALES[0].ly;
+  const ratio = SCALES[csIdx].ly/prev;
+  const small = big/(ratio||1);
+  ctx.strokeStyle='rgba(255,200,94,.6)'; ctx.setLineDash([5,4]); ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.arc(cx,cy,big,0,7); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,200,94,.07)'; ctx.beginPath(); ctx.arc(cx,cy,big,0,7); ctx.fill();
+  ctx.fillStyle='#8fa8ff'; ctx.beginPath(); ctx.arc(cx,cy,Math.max(small,0.8),0,7); ctx.fill();
+  ctx.textAlign='center'; ctx.fillStyle='#ffc85e'; ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillText(SCALES[csIdx].n,cx,cy-big-10);
+  if(csIdx>0){
+    ctx.fillStyle='#8fa8ff'; ctx.font='10px "IBM Plex Sans Thai"';
+    ctx.fillText((small<1.6?'จุดตรงกลางที่แทบมองไม่เห็นคือ ':'จุดสีน้ำเงินคือ ')+SCALES[csIdx-1].n,cx,cy+big+20);
+    ctx.fillStyle='#63709c';
+    ctx.fillText('ระดับนี้กว้างกว่าระดับก่อนหน้าราว '+smart(ratio)+' เท่า',cx,cy+big+35);
+  }
+});
+
+/* ============================================================
+   แผง 10 — การขยายตัวของเอกภพ
+   ============================================================ */
+const GAL=[];
+(function(){ let s=7;
+  const rnd=()=>{ s=(s*16807)%2147483647; return s/2147483647; };
+  const names='ABCDEFGHIJKLMN';
+  for(let i=0;i<13;i++){
+    const a=rnd()*Math.PI*2, r=0.18+Math.sqrt(rnd())*0.78;
+    GAL.push({x:Math.cos(a)*r, y:Math.sin(a)*r*0.72, n:names[i]});
+  }
+  GAL[0].x=0.02; GAL[0].y=0.03;
+})();
+let hbA=1, hbObs=0, hbPlaying=true;
+function hbSync(){ $('hbAv').textContent=hbA.toFixed(2); $('hbObs').textContent='กาแล็กซี '+GAL[hbObs].n; }
+function hbTick(){
+  if(hbPlaying){ hbA+=0.0035; if(hbA>2) hbA=0.7; $('hbA').value=hbA; hbSync(); }
+  paint('hbCanvas'); paint('hbGraph');
+}
+$('hbA').addEventListener('input',e=>{ hbA=parseFloat(e.target.value); hbSync(); });
+$('hbPlay').addEventListener('click',e=>{
+  hbPlaying=!hbPlaying;
+  e.target.textContent=hbPlaying?'หยุดการขยายตัว':'ให้อวกาศขยายตัวต่อ';
+  e.target.classList.toggle('on',hbPlaying);
+});
+$('hbReset').addEventListener('click',()=>{ hbA=0.7; $('hbA').value=hbA; hbSync(); });
+$('hbCanvas').addEventListener('click',e=>{
+  const cv=$('hbCanvas'), r=cv.getBoundingClientRect();
+  const w=r.width,h=r.height,cx=w/2,cy=h/2,S=Math.min(w,h)*0.37*hbA;
+  const mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=hbObs,bd=1e9;
+  GAL.forEach((g,i)=>{ const d=Math.hypot(cx+g.x*S-mx,cy+g.y*S-my); if(d<bd){bd=d;best=i;} });
+  if(bd<40){ hbObs=best; hbSync(); }
+});
+
+reg('hbCanvas',330,(ctx,w,h)=>{
+  const cx=w/2, cy=h/2, S=Math.min(w,h)*0.37*hbA;
+  const o=GAL[hbObs];
+  ctx.fillStyle='#070c20'; ctx.fillRect(0,0,w,h);
+  // ตารางอวกาศที่ยืดตาม
+  ctx.strokeStyle='rgba(143,168,255,.10)'; ctx.lineWidth=1;
+  const step=Math.min(w,h)*0.14*hbA;
+  for(let x=cx%step;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=cy%step;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  const ox=cx+o.x*S, oy=cy+o.y*S;
+  GAL.forEach((g,i)=>{
+    const x=cx+g.x*S, y=cy+g.y*S;
+    if(i!==hbObs){
+      const dx=x-ox, dy=y-oy, d=Math.hypot(dx,dy);
+      const len=d*0.22;
+      const ux=dx/(d||1), uy=dy/(d||1);
+      ctx.strokeStyle='rgba(255,200,94,.55)'; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+ux*len,y+uy*len); ctx.stroke();
+      const a=Math.atan2(uy,ux);
+      ctx.fillStyle='rgba(255,200,94,.75)';
+      ctx.beginPath(); ctx.moveTo(x+ux*len,y+uy*len);
+      ctx.lineTo(x+ux*len-7*Math.cos(a-0.4),y+uy*len-7*Math.sin(a-0.4));
+      ctx.lineTo(x+ux*len-7*Math.cos(a+0.4),y+uy*len-7*Math.sin(a+0.4));
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.fillStyle= i===hbObs? '#ffc85e':'rgba(180,200,255,.9)';
+    ctx.beginPath(); ctx.arc(x,y,i===hbObs?7:4.5,0,7); ctx.fill();
+    if(i===hbObs){ ctx.strokeStyle='rgba(255,200,94,.4)'; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.arc(x,y,14,0,7); ctx.stroke(); }
+    ctx.fillStyle= i===hbObs?'#ffc85e':'rgba(140,158,205,.8)';
+    ctx.font='10px "IBM Plex Mono"'; ctx.textAlign='center';
+    ctx.fillText(g.n,x,y-10);
+  });
+  ctx.fillStyle='#8e9bc8'; ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='left';
+  ctx.fillText('เราอยู่ที่กาแล็กซี '+o.n+' — ลูกศรคือความเร็วถอยห่างที่เราวัดได้',10,18);
+});
+
+reg('hbGraph',220,(ctx,w,h)=>{
+  const L=44,R=12,Tp=14,B=34,gw=w-L-R,gh=h-Tp-B;
+  const o=GAL[hbObs];
+  let maxd=0;
+  const pts=GAL.map((g,i)=>{ const d=Math.hypot(g.x-o.x,g.y-o.y)*hbA; maxd=Math.max(maxd,d); return {d,i}; });
+  maxd=Math.max(maxd,0.1)*1.12;
+  ctx.strokeStyle='#243157'; ctx.strokeRect(L,Tp,gw,gh);
+  ctx.strokeStyle='#ff9d4d'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(L,Tp+gh); ctx.lineTo(L+gw*0.92,Tp+gh-gh*0.92); ctx.stroke();
+  pts.forEach(p=>{
+    if(p.i===hbObs) return;
+    const x=L+(p.d/maxd)*gw*0.92, y=Tp+gh-(p.d/maxd)*gh*0.92;
+    ctx.fillStyle='#8fa8ff'; ctx.beginPath(); ctx.arc(x,y,4,0,7); ctx.fill();
+  });
+  ctx.fillStyle='#63709c'; ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='center';
+  ctx.fillText('ระยะทาง d',L+gw/2,h-10);
+  ctx.save(); ctx.translate(13,Tp+gh/2); ctx.rotate(-Math.PI/2); ctx.textAlign='center';
+  ctx.fillText('ความเร็วถอยห่าง v',0,0); ctx.restore();
+  ctx.fillStyle='#ff9d4d'; ctx.font='12px "IBM Plex Mono"'; ctx.textAlign='right';
+  ctx.fillText('v = H₀ d',L+gw-8,Tp+18);
+});
+
+function hbCalc(){
+  const d=+$('hbD').value, v=H0*d;
+  $('hbDv').textContent=nf(d,0)+' Mpc';
+  $('hbV').textContent=nf(v,0)+' กม./วินาที';
+  $('hbLy').textContent=nf(d*3.26,0)+' ล้านปีแสง';
+  $('hbZ').textContent=(v/300000).toFixed(3);
+}
+$('hbD').addEventListener('input',hbCalc);
+
+/* ============================================================
+   แผง 11 — การเลื่อนไปทางแดง
+   ============================================================ */
+let rsZ=0.1;
+const LINES=[{l:410,n:'Hδ'},{l:434,n:'Hγ'},{l:486,n:'Hβ'},{l:589,n:'Na'},{l:656,n:'Hα'}];
+function nmColor(nm){
+  if(nm<380) return '#7a5cff';
+  if(nm>=780) return '#5a1a12';
+  let r=0,g=0,b=0;
+  if(nm<440){r=-(nm-440)/60;b=1;} else if(nm<490){g=(nm-440)/50;b=1;}
+  else if(nm<510){g=1;b=-(nm-510)/20;} else if(nm<580){r=(nm-510)/70;g=1;}
+  else if(nm<645){r=1;g=-(nm-645)/65;} else {r=1;}
+  return `rgb(${(r*255)|0},${(g*255)|0},${(b*255)|0})`;
+}
+function rsUpdate(){
+  const v=rsZ*300000, d=v/H0;
+  $('rsZv').textContent=rsZ.toFixed(3);
+  $('rsV').textContent=nf(v,0)+' กม./วินาที';
+  $('rsD').textContent=nf(d,0)+' Mpc';
+  $('rsLy').textContent=nf(d*3.26,0)+' ล้านปีแสง';
+  $('rsHa').textContent=nf(656*(1+rsZ),0)+' nm';
+  paint('rsCanvas');
+}
+$('rsZ').addEventListener('input',e=>{rsZ=parseFloat(e.target.value);rsUpdate();});
+
+reg('rsCanvas',230,(ctx,w,h)=>{
+  const pad=18, gw=w-pad*2, nm0=380, nm1=1050;
+  const X=nm=>pad+(nm-nm0)/(nm1-nm0)*gw;
+  const bar=(y,z,label)=>{
+    for(let x=0;x<gw;x++){
+      const nm=nm0+(x/gw)*(nm1-nm0);
+      ctx.fillStyle= nm<=780? nmColor(nm) : '#3a1410';
+      ctx.fillRect(pad+x,y,1,40);
+    }
+    ctx.strokeStyle='rgba(255,255,255,.15)'; ctx.strokeRect(pad,y,gw,40);
+    LINES.forEach(L=>{
+      const obs=L.l*(1+z), x=X(obs);
+      if(x>pad+gw) return;
+      ctx.fillStyle='rgba(0,0,0,.85)'; ctx.fillRect(x-1.6,y,3.2,40);
+      ctx.fillStyle='rgba(230,235,255,.8)'; ctx.font='9px "IBM Plex Mono"'; ctx.textAlign='center';
+      ctx.fillText(L.n,x,y-4);
+    });
+    ctx.fillStyle='#8e9bc8'; ctx.font='11px "IBM Plex Sans Thai"'; ctx.textAlign='left';
+    ctx.fillText(label,pad,y+56);
+  };
+  bar(24,0,'สเปกตรัมอ้างอิงในห้องทดลอง (z = 0)');
+  bar(122,rsZ,'สเปกตรัมที่รับมาจากกาแล็กซีไกล (z = '+rsZ.toFixed(3)+')');
+  // ลูกศรแสดงการเลื่อน
+  LINES.forEach(L=>{
+    const x1=X(L.l), x2=X(L.l*(1+rsZ));
+    if(x2>pad+gw) return;
+    ctx.strokeStyle='rgba(255,157,77,.5)'; ctx.lineWidth=1; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(x1,64); ctx.lineTo(x2,122); ctx.stroke(); ctx.setLineDash([]);
+  });
+  ctx.fillStyle='#63709c'; ctx.font='10px "IBM Plex Mono"'; ctx.textAlign='center';
+  [400,500,600,700,800,900,1000].forEach(nm=>ctx.fillText(nm,X(nm),h-16));
+  ctx.font='11px "IBM Plex Sans Thai"';
+  ctx.fillText('ความยาวคลื่น (นาโนเมตร) — ขวาสุดคือย่านอินฟราเรด',w/2,h-3);
+});
+
+/* ============================================================
+   แผง 12 — เครื่องถอดรหัสดาว
+   ============================================================ */
+function dcRun(){
+  const p=parseFloat($('dcP').value), m=parseFloat($('dcM').value), lam=parseFloat($('dcW').value);
+  if(!(p>0)||!(lam>0)||isNaN(m)){ $('dcSteps').innerHTML='<div class="box warn">กรอกค่าให้ครบและมากกว่าศูนย์ก่อนครับ</div>'; return; }
+  const d=1/p, ly=d*3.26, M=m-5*Math.log10(d)+5, T=WIEN/lam;
+  const sc=specClass(T), L=Math.pow(100,(M_SUN-M)/5);
+  const R=Math.sqrt(L)/Math.pow(T/T_SUN,2);
+  const msRef=Math.pow(T/T_SUN,5.5);
+  let zone,core;
+  if(R>=10){ zone='บริเวณดาวยักษ์ ทางขวาบนของแผนภาพ'; core='ไฮโดรเจนที่แก่นหมดแล้ว กำลังหลอมฮีเลียมหรือหลอมในเปลือก'; }
+  else if(R<=0.1){ zone='บริเวณดาวแคระขาว ทางซ้ายล่างของแผนภาพ'; core='ไม่มีปฏิกิริยาฟิวชันแล้ว ได้แต่เย็นลงเรื่อย ๆ'; }
+  else { zone='บนแถบลำดับหลัก'; core='หลอมไฮโดรเจนเป็นฮีเลียมที่แก่นกลาง'; }
+  const steps=[
+    ['1','ระยะทางจากพารัลแลกซ์','d = 1 ÷ p = 1 ÷ '+p+' = <b>'+smart(d)+' พาร์เซก</b><br>คูณ 3.26 ได้ '+smart(ly)+' ปีแสง'],
+    ['2','โชติมาตรสัมบูรณ์','M = m − 5 log d + 5 = '+m+' − 5('+Math.log10(d).toFixed(3)+') + 5 = <b>'+M.toFixed(2)+'</b>'],
+    ['3','อุณหภูมิผิวจากกฎของวีน','T = 2.9 × 10⁶ ÷ '+lam+' = <b>'+nf(T,0)+' เคลวิน</b><br>จัดอยู่ในชนิดสเปกตรัม <b style="color:'+sc.hex+'">'+sc.c+'</b> สี'+sc.color],
+    ['4','กำลังส่องสว่างเทียบดวงอาทิตย์','L ÷ L<sub>☉</sub> = 100^((4.8 − '+M.toFixed(2)+') ÷ 5) = <b>'+smart(L)+' เท่า</b>'],
+    ['5','รัศมีจากกฎสเตฟาน–โบลต์ซมันน์','(T ÷ T<sub>☉</sub>)⁴ = '+smart(Math.pow(T/T_SUN,4))+'<br>(R ÷ R<sub>☉</sub>)² = '+smart(L)+' ÷ '+smart(Math.pow(T/T_SUN,4))+' = '+smart(L/Math.pow(T/T_SUN,4))+'<br>ถอดรากได้ R = <b>'+smart(R)+' เท่าของรัศมีดวงอาทิตย์</b>'],
+    ['6','ตำแหน่งบนแผนภาพ H–R','ที่ T = '+nf(T,0)+' K และ L = '+smart(L)+' เท่า ดาวดวงนี้อยู่<b>'+zone+'</b><br>แก่นกลางกำลัง<b>'+core+'</b>']
+  ];
+  $('dcSteps').innerHTML = steps.map(s=>
+    '<div class="card" style="margin-bottom:10px;padding:14px 16px">'+
+    '<div style="display:flex;gap:12px;align-items:flex-start">'+
+    '<div class="mono" style="color:var(--G);font-size:12px;padding-top:2px">ขั้นที่ '+s[0]+'</div>'+
+    '<div style="flex:1"><div style="font-family:Kanit,sans-serif;font-size:15px;margin-bottom:4px">'+s[1]+'</div>'+
+    '<div class="mono" style="font-size:14px;line-height:1.9;color:var(--A)">'+s[2]+'</div></div></div></div>').join('')
+    + '<div class="box"><h4>สิ่งที่เพิ่งเกิดขึ้น</h4>เราไม่เคยไปถึงดาวดวงนี้เลย มีเพียงข้อมูลสามอย่างที่วัดได้จากพื้นโลก'
+    + ' คือมุมที่มันขยับ ความสว่างที่เห็น และสีของแสง จากสามค่านี้เราคำนวณได้ทั้งระยะทาง ความสว่างจริง อุณหภูมิ ขนาด'
+    + ' และรู้ด้วยว่าภายในแก่นกลางของมันกำลังเกิดปฏิกิริยาอะไรอยู่</div>';
+  // ให้แผนภาพ H–R ด้านบนกระโดดมาที่ดาวดวงนี้ด้วย
+  hrT=clamp(T,2500,40000); hrL=clamp(L,1e-4,1e6);
+  $('hrT').value=Math.log10(hrT); $('hrL').value=Math.log10(hrL); hrUpdate();
+}
+$('dcRun').addEventListener('click',dcRun);
+$('dcRand').addEventListener('click',()=>{
+  const ps=[0.005,0.008,0.01,0.02,0.04,0.05,0.1,0.2];
+  const ws=[100,145,200,290,400,500,580,725,970];
+  $('dcP').value=ps[(Math.random()*ps.length)|0];
+  $('dcM').value=(Math.random()*12-2).toFixed(1);
+  $('dcW').value=ws[(Math.random()*ws.length)|0];
+  dcRun();
+});
+
+/* ============================================================
+   แผง 13 — ตรวจความพร้อม
+   ============================================================ */
+const QUIZ=[
+ {q:'บนแผนภาพ H–R ค่าอุณหภูมิที่สูงที่สุดอยู่ทางไหนของแกนนอน',
+  o:['ทางซ้าย','ทางขวา','ตรงกลาง','ขึ้นกับว่าใครวาด'],a:0,
+  e:'แกนอุณหภูมิกลับด้าน ค่ามากอยู่ทางซ้าย เป็นธรรมเนียมที่สืบมาจากการเรียงชนิดสเปกตรัม O B A F G K M ถ้าอ่านผิดด้าน คำตอบทั้งข้อจะผิดหมด'},
+ {q:'ดาวโชติมาตร 1 กับดาวโชติมาตร 6 สว่างต่างกันกี่เท่า และดวงไหนสว่างกว่า',
+  o:['ดวงโชติมาตร 6 สว่างกว่า 5 เท่า','ดวงโชติมาตร 1 สว่างกว่า 5 เท่า','ดวงโชติมาตร 1 สว่างกว่า 100 เท่า','ดวงโชติมาตร 6 สว่างกว่า 100 เท่า'],a:2,
+  e:'ตัวเลขยิ่งน้อยยิ่งสว่าง และต่างกัน 5 ขั้นคือสว่างต่างกัน 100 เท่าพอดี ไม่ใช่ 5 เท่า เพราะมาตรานี้เป็นเชิงคูณ'},
+ {q:'ดาวโชติมาตร −1 กับดาวโชติมาตร 4 สว่างต่างกันกี่เท่า',
+  o:['ประมาณ 15.8 เท่า','40 เท่า','100 เท่า','1,000 เท่า'],a:2,
+  e:'ข้อนี้เป็นกับดักค่าติดลบ ต้องคิดผลต่างเป็น 4 − (−1) = 5 ขั้น จึงได้ 100 เท่า ไม่ใช่ 4 − 1 = 3 ขั้น'},
+ {q:'ถ้าอุณหภูมิผิวของดาวเพิ่มเป็นสองเท่า พลังงานที่แผ่ต่อพื้นที่หนึ่งหน่วยจะเปลี่ยนไปกี่เท่า',
+  o:['2 เท่า','8 เท่า','16 เท่า','4 เท่า'],a:2,
+  e:'กฎสเตฟาน–โบลต์ซมันน์ E = σT⁴ จึงได้ 2⁴ = 16 เท่า คำตอบ 8 เท่ามาจากการจำผิดเป็นกำลังสาม'},
+ {q:'แสงสีเขียวมีความยาวคลื่น 500 นาโนเมตร ความถี่เป็นเท่าใด',
+  o:['6 × 10¹⁴ Hz','6 × 10⁵ Hz','1.5 × 10¹¹ Hz','6 × 10¹⁷ Hz'],a:0,
+  e:'ต้องแปลง 500 nm = 5 × 10⁻⁷ m ก่อน แล้วใช้ f = c ÷ λ = 3 × 10⁸ ÷ 5 × 10⁻⁷ = 6 × 10¹⁴ Hz จุดที่พลาดมากที่สุดคือลืมแปลงหน่วย'},
+ {q:'ดาวคู่หนึ่ง ดวงหนึ่งสีน้ำเงิน อีกดวงสีแดง ดวงใดร้อนกว่า',
+  o:['สีแดง เพราะสีแดงคือสีของความร้อน','สีน้ำเงิน','ร้อนเท่ากัน สีขึ้นกับขนาด','บอกไม่ได้ถ้าไม่รู้ระยะทาง'],a:1,
+  e:'ตามกฎของวีน ยิ่งร้อนยิ่งแผ่รังสีสูงสุดที่คลื่นสั้น สีจึงเลื่อนจากแดงไปเหลือง ขาว และน้ำเงิน นึกถึงเปลวไฟจากเตาแก๊ส ส่วนที่ร้อนที่สุดคือส่วนในสุดที่เป็นสีน้ำเงิน'},
+ {q:'เหตุใดการสังเกตในย่านรังสีเอกซ์จึงต้องใช้กล้องโทรทรรศน์อวกาศ',
+  o:['เพราะรังสีเอกซ์เดินทางช้ากว่าแสง','เพราะกล้องบนพื้นโลกมีขนาดเล็กเกินไป','เพราะบรรยากาศโลกดูดกลืนรังสีเอกซ์จนหมด','เพราะรังสีเอกซ์เป็นอันตรายต่อผู้สังเกต'],a:2,
+  e:'บรรยากาศเปิดเฉพาะหน้าต่างแสงและหน้าต่างวิทยุ ย่านอัลตราไวโอเลต รังสีเอกซ์ และรังสีแกมมาจึงต้องส่งกล้องขึ้นไปนอกบรรยากาศเท่านั้น'},
+ {q:'ทุกกาแล็กซีวิ่งหนีเรา ข้อสรุปใดถูกต้อง',
+  o:['โลกอยู่ที่ศูนย์กลางเอกภพ','อวกาศเองที่ขยายตัว ผู้สังเกตในทุกกาแล็กซีจะเห็นเหมือนกันหมด','กาแล็กซีอื่นกำลังวิ่งผ่านอวกาศหนีจากทางช้างเผือก','ทางช้างเผือกกำลังหดตัว'],a:1,
+  e:'เหมือนลูกเกดในขนมปังที่กำลังฟู ลูกเกดทุกเม็ดเห็นเม็ดอื่นวิ่งหนีตัวเอง จึงไม่มีเม็ดใดเป็นศูนย์กลาง คำตอบที่ว่าโลกอยู่ศูนย์กลางจะไม่ได้คะแนน'},
+ {q:'ดวงอาทิตย์ซึ่งมีมวล 1 เท่า จะจบชีวิตลงอย่างไร',
+  o:['ระเบิดเป็นซูเปอร์โนวาแล้วเหลือดาวนิวตรอน','ยุบตัวเป็นหลุมดำ','พองเป็นดาวยักษ์แดง สลัดเปลือกเป็นเนบิวลาดาวเคราะห์ เหลือดาวแคระขาว','ค่อย ๆ จางลงจนหายไปโดยไม่เหลืออะไร'],a:2,
+  e:'เกณฑ์แบ่งสองสายคือมวล 8 เท่า ดวงอาทิตย์มีเพียง 1 เท่า จึงห่างจากเกณฑ์มาก แก่นไม่มีทางร้อนพอจะหลอมธาตุไปจนถึงเหล็กได้'},
+ {q:'ขีดจำกัดจันทรเศขรมีค่าเท่าใด และเป็นขีดจำกัดของอะไร',
+  o:['1.4 เท่าของมวลดวงอาทิตย์ เป็นมวลสูงสุดของดาวแคระขาว','8 เท่าของมวลดวงอาทิตย์ เป็นเกณฑ์เกิดซูเปอร์โนวา','25 เท่าของมวลดวงอาทิตย์ เป็นเกณฑ์เกิดหลุมดำ','1.4 เท่าของรัศมีดวงอาทิตย์ เป็นขนาดสูงสุดของดาวนิวตรอน'],a:0,
+  e:'เกินกว่า 1.4 เท่าของมวลดวงอาทิตย์ แรงดันจากอิเล็กตรอนจะต้านแรงโน้มถ่วงไว้ไม่อยู่ ดาวจะยุบตัวต่อไป ตัวเลขนี้ตั้งตามชื่อ สุพรหมัณยัน จันทรเศขร และออกสอบบ่อย'},
+ {q:'ดาวดวงหนึ่งมีมุมพารัลแลกซ์ 0.02 พิลิปดา อยู่ห่างเท่าใด',
+  o:['0.02 พาร์เซก','2 พาร์เซก','50 พาร์เซก','500 พาร์เซก'],a:2,
+  e:'d = 1 ÷ p = 1 ÷ 0.02 = 50 พาร์เซก ซึ่งยังอยู่ในระยะที่วัดจากพื้นโลกได้ คิดเป็นราว 163 ปีแสง'},
+ {q:'ดาวชนิด M มีทั้งดาวที่จางที่สุดและสว่างที่สุดในกาแล็กซี ข้อความนี้ขัดแย้งกันหรือไม่',
+  o:['ขัดแย้ง เพราะชนิดสเปกตรัมบอกความสว่าง','ไม่ขัดแย้ง เพราะชนิดสเปกตรัมบอกอุณหภูมิเท่านั้น ไม่ได้บอกขนาด','ขัดแย้ง เพราะดาวชนิด M ต้องเป็นดาวแคระเสมอ','ไม่ขัดแย้ง เพราะดาวชนิด M เปลี่ยนความสว่างไปมาได้'],a:1,
+  e:'ดาวแคระแดงชนิด M มีพื้นที่ผิวน้อยมากจึงจางที่สุด ส่วนดาวยักษ์ใหญ่แดงชนิด M มีรัศมีหลายร้อยเท่าของดวงอาทิตย์ พื้นที่ผิวมหาศาลจึงสว่างที่สุด ทั้งสองอุณหภูมิใกล้เคียงกันแต่ต่างกันที่ขนาดล้วน ๆ'}
+];
+let qAns={};
+function buildQuiz(){
+  $('quizBox').innerHTML = QUIZ.map((q,i)=>
+    '<div class="q"><div class="qt"><span class="qn">ข้อ '+(i+1)+'</span>'+q.q+'</div>'+
+    q.o.map((o,j)=>'<button class="opt" data-q="'+i+'" data-o="'+j+'">'+o+'</button>').join('')+
+    '<div class="exp" id="exp'+i+'"><b>เฉลย:</b> '+q.o[q.a]+'<br>'+q.e+'</div></div>').join('');
+  document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.q, j=+b.dataset.o;
+    if(qAns[i]!==undefined) return;
+    qAns[i]=j;
+    document.querySelectorAll('[data-q="'+i+'"]').forEach(x=>{
+      const k=+x.dataset.o;
+      if(k===QUIZ[i].a) x.classList.add('right');
+      else if(k===j) x.classList.add('wrong');
+      x.style.cursor='default';
+    });
+    $('exp'+i).classList.add('show');
+    scoreQuiz();
+  }));
+}
+function scoreQuiz(){
+  let s=0; Object.keys(qAns).forEach(i=>{ if(qAns[i]===QUIZ[i].a) s++; });
+  const done=Object.keys(qAns).length;
+  $('qScore').textContent=s;
+  let v;
+  if(done<QUIZ.length) v='ตอบแล้ว '+done+' ข้อ จาก '+QUIZ.length;
+  else if(s>=11) v='ดีเยี่ยม — พร้อมสอบแล้ว ใช้เวลาที่เหลือทำข้อสอบเสมือนจริงแทนการอ่านเพิ่ม';
+  else if(s>=9) v='ดี — ยังพลาดเรื่องหน่วยหรือเครื่องหมาย ควรฝึกโจทย์หมวดโชติมาตรและระยะทางซ้ำอีกรอบโดยจับเวลา';
+  else if(s>=6) v='พอใช้ — จำสูตรได้แต่ยังไม่แน่ใจว่าจะใช้ตัวไหนเมื่อไร ให้กลับไปอ่านโซ่ของเหตุผลด้านบนสุดอีกครั้ง';
+  else v='ต้องทบทวน — เริ่มจากแผงที่ 2 3 และ 4 ซึ่งเป็นแกนของการคำนวณทั้งหมด';
+  $('qVerdict').textContent=v;
+}
+$('qReset').addEventListener('click',()=>{ qAns={}; buildQuiz(); scoreQuiz(); });
+
+/* ============================================================
+   แถบนำทาง และการเริ่มระบบ
+   ============================================================ */
+(function nav(){
+  const chips=[...document.querySelectorAll('#chainNav .chip')];
+  const secs=chips.map(c=>$(c.getAttribute('href').slice(1))).filter(Boolean);
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        const i=secs.indexOf(e.target);
+        chips.forEach((c,j)=>c.classList.toggle('active',j===i));
+        const chip=chips[i];
+        if(chip){ const bar=$('chainNav');
+          const off=chip.offsetLeft-bar.clientWidth/2+chip.clientWidth/2;
+          bar.scrollTo({left:off,behavior:'smooth'}); }
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>io.observe(s));
+})();
+
+function init(){
+  if(REDUCED){
+    pxPlaying=false; $('pxPlay').textContent='ให้โลกโคจรต่อ'; $('pxPlay').classList.add('on');
+    hbPlaying=false; $('hbPlay').textContent='ให้อวกาศขยายตัวต่อ'; $('hbPlay').classList.remove('on');
+  }
+  emUpdate(); bbUpdate(); sbUpdate(); mgUpdate(); pxUpdate();
+  dmRows(); dmGo(); hrUpdate(); evUpdate(); csUpdate(5); hbSync(); hbCalc(); rsUpdate();
+  buildQuiz(); scoreQuiz(); dcRun();
+  paintAll();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(paintAll);
+  requestAnimationFrame(loop);
+}
+if(document.readyState==='complete') init();
+else window.addEventListener('load',init);
+</script>
+</body>
+</html>
